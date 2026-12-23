@@ -38,7 +38,37 @@
     .auth-box { max-width: 420px; margin: 36px auto; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
     .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .brand { display: flex; flex-direction: column; gap: 2px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-text { display: flex; flex-direction: column; gap: 2px; }
+    .logo-img {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: rgba(11, 17, 34, 0.9);
+      flex-shrink: 0;
+    }
+    .poster-box {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(56, 189, 248, 0.2));
+    }
+    .poster-img {
+      width: 100%;
+      max-height: 250px;
+      object-fit: cover;
+      display: block;
+    }
+    .poster-placeholder {
+      padding: 26px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
     .tabs { display: flex; gap: 8px; margin: 12px 0; }
     .tab {
       flex: 1;
@@ -65,7 +95,7 @@
       margin-top: 5px;
       margin-bottom: 10px;
     }
-    button {
+    button, .wa-btn {
       border: 0;
       border-radius: 10px;
       padding: 10px 14px;
@@ -73,13 +103,24 @@
       cursor: pointer;
       color: #fff;
       background: linear-gradient(90deg, var(--purple), var(--blue));
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
-    button.wa { background: var(--wa); color: #052e16; }
+    button.wa, .wa-btn { background: var(--wa); color: #052e16; }
     button.ghost {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--border);
     }
     button.danger { background: var(--danger); }
+    .wa-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
     .pill {
       padding: 5px 10px;
       border-radius: 999px;
@@ -126,28 +167,34 @@
     <!-- AUTH -->
     <div id="authView" class="card auth-box">
       <div class="brand">
-        <strong style="font-size:20px;">WEB CANUS</strong>
-        <span class="muted">Nokos Murah &amp; Aman</span>
+        <img id="authLogo" class="logo-img" alt="Logo WEB CANUS" />
+        <div class="brand-text">
+          <strong style="font-size:20px;">WEB CANUS</strong>
+          <span class="muted">Nokos Murah &amp; Aman</span>
+        </div>
       </div>
       <div class="tabs">
         <button type="button" id="tabLogin" class="tab active" onclick="switchAuth('login')">Masuk</button>
-        <button type="button" id="tabRegister" class="tab" onclick="switchAuth('register')">Daftar Buyer</button>
+        <button type="button" id="tabRegister" class="tab" onclick="switchAuth('register')">Daftar Akun</button>
       </div>
       <form id="authForm" onsubmit="handleAuth(event)">
         <label for="authUser">Username</label>
         <input id="authUser" type="text" placeholder="Masukkan username" required autocomplete="username" />
         <label for="authPass">Password</label>
         <input id="authPass" type="password" placeholder="Masukkan password" required autocomplete="current-password" />
-        <button type="submit" id="authSubmit" style="width:100%;">Masuk</button>
+        <button type="submit" id="authSubmit" style="width:100%;justify-content:center;">Masuk</button>
       </form>
     </div>
 
     <!-- APP -->
     <div id="appView" class="hidden">
       <div class="card row">
-        <div>
-          <strong id="greetUser">Halo</strong>
-          <div class="muted" id="roleBadge">Buyer</div>
+        <div class="brand">
+          <img id="appLogo" class="logo-img" alt="Logo WEB CANUS" />
+          <div class="brand-text">
+            <strong id="greetUser">Halo</strong>
+            <div class="muted" id="roleBadge">Buyer</div>
+          </div>
         </div>
         <div class="row">
           <span class="pill" id="saldoPill">Saldo: Rp 0</span>
@@ -157,12 +204,26 @@
 
       <!-- BUYER VIEW -->
       <div id="buyerView" class="hidden">
+        <div class="poster-box">
+          <img id="buyerPoster" class="poster-img hidden" alt="Poster Promo WEB CANUS" />
+          <div id="posterPlaceholder" class="poster-placeholder">
+            Poster belum diatur. Admin bisa mengisi URL poster di tab <strong>Media</strong>.
+          </div>
+        </div>
+
         <div class="card row">
           <div>
             <strong>Deposit Saldo</strong>
             <div class="muted">Minimal deposit Rp 2.000</div>
           </div>
-          <button type="button" onclick="openModal('depositModal')">Request Deposit</button>
+          <div class="row">
+            <a id="waLink" class="wa-btn" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">
+              <img id="waLogo" class="wa-icon hidden" alt="WhatsApp" />
+              <span id="waFallbackSvg">WA</span>
+              <span>Chat Admin</span>
+            </a>
+            <button type="button" onclick="openModal('depositModal')">Request Deposit</button>
+          </div>
         </div>
 
         <div class="card">
@@ -190,11 +251,13 @@
             <button type="button" class="tab" onclick="setAdminTab('stor')">Stor Nokos</button>
             <button type="button" class="tab" onclick="setAdminTab('otp')">OTP</button>
             <button type="button" class="tab" onclick="setAdminTab('depo')">Deposit</button>
+            <button type="button" class="tab" onclick="setAdminTab('media')">Media</button>
           </div>
           <div id="admin-produk"></div>
           <div id="admin-stor" class="hidden"></div>
           <div id="admin-otp" class="hidden"></div>
           <div id="admin-depo" class="hidden"></div>
+          <div id="admin-media" class="hidden"></div>
         </div>
       </div>
     </div>
@@ -219,6 +282,12 @@
     const STORAGE_KEY = 'web_canus_db_v1';
     const ADMIN_USER = 'Canus';
     const ADMIN_PASS = 'Canusx44';
+    const DEFAULT_LOGO_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="84" height="84" viewBox="0 0 84 84">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs>' +
+      '<rect width="84" height="84" rx="20" fill="url(#g)"/>' +
+      '<text x="42" y="52" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="30" font-weight="800">WC</text></svg>'
+    );
 
     let authMode = 'login';
     let adminTab = 'produk';
@@ -233,6 +302,12 @@
           fresh: { name: 'Nokos Fresh', price: 15000, stock: ['6281234567890'] },
           badak: { name: 'Nokos Badak', price: 25000, stock: ['6289876543210'] }
         },
+        media: {
+          logoUrl: '',
+          waLogoUrl: '',
+          posterUrl: '',
+          waNumber: '6281234567890'
+        },
         orders: [],
         deposits: []
       };
@@ -246,6 +321,7 @@
         const base = defaultDb();
         parsed.users = Object.assign({}, base.users, parsed.users || {});
         parsed.products = Object.assign({}, base.products, parsed.products || {});
+        parsed.media = Object.assign({}, base.media, parsed.media || {});
         parsed.orders = Array.isArray(parsed.orders) ? parsed.orders : [];
         parsed.deposits = Array.isArray(parsed.deposits) ? parsed.deposits : [];
         return parsed;
@@ -272,11 +348,46 @@
       return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
     }
 
+    function applyMedia() {
+      const logoSrc = (db.media.logoUrl || '').trim() || DEFAULT_LOGO_SVG;
+      document.getElementById('authLogo').src = logoSrc;
+      document.getElementById('appLogo').src = logoSrc;
+
+      const posterEl = document.getElementById('buyerPoster');
+      const placeholderEl = document.getElementById('posterPlaceholder');
+      const posterUrl = (db.media.posterUrl || '').trim();
+      if (posterUrl) {
+        posterEl.src = posterUrl;
+        posterEl.classList.remove('hidden');
+        placeholderEl.classList.add('hidden');
+      } else {
+        posterEl.removeAttribute('src');
+        posterEl.classList.add('hidden');
+        placeholderEl.classList.remove('hidden');
+      }
+
+      const waLogoEl = document.getElementById('waLogo');
+      const waFallbackEl = document.getElementById('waFallbackSvg');
+      const waLogoUrl = (db.media.waLogoUrl || '').trim();
+      if (waLogoUrl) {
+        waLogoEl.src = waLogoUrl;
+        waLogoEl.classList.remove('hidden');
+        waFallbackEl.classList.add('hidden');
+      } else {
+        waLogoEl.removeAttribute('src');
+        waLogoEl.classList.add('hidden');
+        waFallbackEl.classList.remove('hidden');
+      }
+
+      const cleanWa = (db.media.waNumber || '6281234567890').replace(/[^0-9]/g, '') || '6281234567890';
+      document.getElementById('waLink').href = 'https://wa.me/' + cleanWa;
+    }
+
     function switchAuth(mode) {
       authMode = mode;
       document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
       document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
-      document.getElementById('authSubmit').textContent = mode === 'login' ? 'Masuk' : 'Daftar Buyer';
+      document.getElementById('authSubmit').textContent = mode === 'login' ? 'Masuk' : 'Daftar Akun';
       document.getElementById('authPass').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
     }
 
@@ -291,7 +402,7 @@
         db.users[user] = { password: pass, role: 'buyer', saldo: 0 };
         db.session = { user, role: 'buyer' };
         saveDb();
-        toast('Akun buyer berhasil dibuat.');
+        toast('Akun berhasil dibuat.');
         renderApp();
         return;
       }
@@ -321,6 +432,7 @@
     }
 
     function renderApp() {
+      applyMedia();
       const loggedIn = Boolean(db.session && db.users[db.session.user]);
       document.getElementById('authView').classList.toggle('hidden', loggedIn);
       document.getElementById('appView').classList.toggle('hidden', !loggedIn);
@@ -401,7 +513,7 @@
           <div class="item">
             <strong>${p.name}</strong>
             <div class="muted">${formatRp(p.price)} • Stok: ${p.stock.length}</div>
-            <button type="button" style="margin-top:8px;width:100%;" onclick="buyProduct('${k}')" ${p.stock.length === 0 ? 'disabled' : ''}>
+            <button type="button" style="margin-top:8px;width:100%;justify-content:center;" onclick="buyProduct('${k}')" ${p.stock.length === 0 ? 'disabled' : ''}>
               Beli Sekarang
             </button>
           </div>
@@ -436,11 +548,11 @@
 
     function setAdminTab(tab) {
       adminTab = tab;
-      ['produk', 'stor', 'otp', 'depo'].forEach(t => {
+      ['produk', 'stor', 'otp', 'depo', 'media'].forEach(t => {
         document.getElementById('admin-' + t).classList.toggle('hidden', t !== tab);
       });
+      const names = ['produk', 'stor', 'otp', 'depo', 'media'];
       document.querySelectorAll('#adminView .tab').forEach((btn, i) => {
-        const names = ['produk', 'stor', 'otp', 'depo'];
         btn.classList.toggle('active', names[i] === tab);
       });
       renderAdmin();
@@ -496,6 +608,18 @@
       renderAdmin();
     }
 
+    function saveMedia() {
+      db.media = {
+        logoUrl: document.getElementById('mediaLogo').value.trim(),
+        waLogoUrl: document.getElementById('mediaWaLogo').value.trim(),
+        posterUrl: document.getElementById('mediaPoster').value.trim(),
+        waNumber: document.getElementById('mediaWaNumber').value.trim()
+      };
+      saveDb();
+      applyMedia();
+      toast('Media & WhatsApp disimpan.');
+    }
+
     function renderAdmin() {
       document.getElementById('admin-produk').innerHTML = Object.keys(db.products).map(k => {
         const p = db.products[k];
@@ -546,6 +670,24 @@
             </div>
           `).join('')
         : '<div class="muted">Belum ada permintaan deposit.</div>';
+
+      document.getElementById('admin-media').innerHTML = `
+        <div class="item">
+          <label for="mediaLogo">URL / Path Logo Web (contoh: ./logo.png)</label>
+          <input id="mediaLogo" type="text" value="${db.media.logoUrl || ''}" placeholder="https://... atau ./logo.png" />
+
+          <label for="mediaWaLogo">URL / Path Logo WhatsApp (contoh: ./wa.png)</label>
+          <input id="mediaWaLogo" type="text" value="${db.media.waLogoUrl || ''}" placeholder="https://... atau ./wa.png" />
+
+          <label for="mediaPoster">URL / Path Poster Promo (contoh: ./poster.jpg)</label>
+          <input id="mediaPoster" type="text" value="${db.media.posterUrl || ''}" placeholder="https://... atau ./poster.jpg" />
+
+          <label for="mediaWaNumber">Nomor WhatsApp Admin (format 628...)</label>
+          <input id="mediaWaNumber" type="text" value="${db.media.waNumber || '6281234567890'}" placeholder="6281234567890" />
+
+          <button type="button" onclick="saveMedia()">Simpan Media</button>
+        </div>
+      `;
     }
 
     renderApp();
