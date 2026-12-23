@@ -21,9 +21,10 @@
       margin: 0;
       min-height: 100vh;
       color: var(--text);
-      background: radial-gradient(circle at top left, rgba(139,92,246,0.25), transparent 45%),
-                  radial-gradient(circle at bottom right, rgba(56,189,248,0.2), transparent 45%),
-                  var(--bg);
+      background:
+        radial-gradient(circle at top left, rgba(139, 92, 246, 0.25), transparent 45%),
+        radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.2), transparent 45%),
+        var(--bg);
     }
     .wrap { max-width: 960px; margin: 0 auto; padding: 16px; }
     .card {
@@ -34,369 +35,335 @@
       backdrop-filter: blur(12px);
       margin-bottom: 14px;
     }
+    .auth-box { max-width: 420px; margin: 36px auto; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand img, .brand svg { width: 42px; height: 42px; border-radius: 10px; object-fit: contain; background: #0f172a; }
-    .poster {
-      width: 100%; max-height: 280px; object-fit: cover; border-radius: 14px;
-      border: 1px solid var(--border); display: block;
-    }
-    .poster-fallback {
-      border-radius: 14px; padding: 28px 18px; text-align: center;
-      background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(139,92,246,0.32));
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .brand { display: flex; flex-direction: column; gap: 2px; }
+    .tabs { display: flex; gap: 8px; margin: 12px 0; }
+    .tab {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
     }
+    .tab.active {
+      background: linear-gradient(90deg, var(--purple), var(--blue));
+      border-color: transparent;
+    }
+    label { display: block; font-size: 13px; color: var(--muted); margin-top: 6px; }
     input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: #0b1122; color: var(--text);
-      margin-top: 6px; margin-bottom: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0b1122;
+      color: var(--text);
+      margin-top: 5px;
+      margin-bottom: 10px;
     }
     button {
-      border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 600;
-      cursor: pointer; color: #fff; background: linear-gradient(90deg, var(--purple), var(--blue));
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(90deg, var(--purple), var(--blue));
     }
     button.wa { background: var(--wa); color: #052e16; }
-    button.ghost { background: rgba(255,255,255,0.08); border: 1px solid var(--border); }
+    button.ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+    }
     button.danger { background: var(--danger); }
-    .pill { padding: 6px 10px; border-radius: 999px; background: rgba(56,189,248,0.15); font-size: 13px; }
+    .pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      font-size: 12px;
+    }
     .muted { color: var(--muted); font-size: 13px; }
     .hidden { display: none !important; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .item { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-top: 8px; background: rgba(10,15,30,0.6); }
-    .cs-fab {
-      position: fixed; right: 18px; bottom: 18px; width: 58px; height: 58px;
-      border-radius: 50%; display: grid; place-items: center; font-size: 24px;
-      box-shadow: 0 10px 28px rgba(139,92,246,0.5); z-index: 40;
+    .item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: rgba(11, 17, 34, 0.65);
     }
-    .cs-box {
-      position: fixed; right: 18px; bottom: 86px; width: min(340px, calc(100vw - 36px));
-      background: #0d1429; border: 1px solid var(--border); border-radius: 16px;
-      padding: 12px; z-index: 50; box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
     }
-    .msgs { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
-    .msg { padding: 8px 10px; border-radius: 10px; font-size: 13px; max-width: 85%; }
-    .msg.me { align-self: flex-end; background: rgba(56,189,248,0.25); }
-    .msg.admin { align-self: flex-start; background: rgba(139,92,246,0.28); }
+    .modal-card { width: 100%; max-width: 440px; }
     .toast {
-      position: fixed; left: 50%; top: 18px; transform: translateX(-50%);
-      background: #111827; border: 1px solid var(--blue); padding: 10px 16px;
-      border-radius: 12px; z-index: 99; font-size: 14px;
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 999px;
+      z-index: 100;
+      font-size: 14px;
     }
   </style>
 </head>
 <body>
-  <div id="toast" class="toast hidden"></div>
-
-  <!-- LOGIN / REGISTER -->
-  <div id="authView" class="wrap" style="max-width:440px; padding-top:40px;">
-    <div class="card">
-      <div class="brand" style="margin-bottom:12px;">
-        <span class="js-brand-logo"></span>
-        <div>
-          <div style="font-weight:800; font-size:18px;">WEB CANUS</div>
-          <div class="muted">Nokos Murah &amp; Aman</div>
-        </div>
+  <div class="wrap">
+    <!-- AUTH -->
+    <div id="authView" class="card auth-box">
+      <div class="brand">
+        <strong style="font-size:20px;">WEB CANUS</strong>
+        <span class="muted">Nokos Murah &amp; Aman</span>
       </div>
       <div class="tabs">
-        <button id="tabLogin" class="ghost" onclick="setAuthMode('login')">Masuk</button>
-        <button id="tabReg" class="ghost" onclick="setAuthMode('register')">Daftar Buyer</button>
+        <button type="button" id="tabLogin" class="tab active" onclick="switchAuth('login')">Masuk</button>
+        <button type="button" id="tabRegister" class="tab" onclick="switchAuth('register')">Daftar Buyer</button>
       </div>
-      <label class="muted">Username</label>
-      <input id="authUser" placeholder="Masukkan username" />
-      <label class="muted">Password</label>
-      <input id="authPass" type="password" placeholder="Masukkan password" />
-      <button id="authSubmit" style="width:100%;" onclick="submitAuth()">Masuk</button>
+      <form id="authForm" onsubmit="handleAuth(event)">
+        <label for="authUser">Username</label>
+        <input id="authUser" type="text" placeholder="Masukkan username" required autocomplete="username" />
+        <label for="authPass">Password</label>
+        <input id="authPass" type="password" placeholder="Masukkan password" required autocomplete="current-password" />
+        <button type="submit" id="authSubmit" style="width:100%;">Masuk</button>
+      </form>
     </div>
-  </div>
 
-  <!-- BUYER APP -->
-  <div id="buyerView" class="wrap hidden">
-    <div class="card row">
-      <div class="brand">
-        <span class="js-brand-logo"></span>
+    <!-- APP -->
+    <div id="appView" class="hidden">
+      <div class="card row">
         <div>
-          <div style="font-weight:800;">WEB CANUS</div>
-          <div class="muted" id="buyerGreeting">Halo</div>
+          <strong id="greetUser">Halo</strong>
+          <div class="muted" id="roleBadge">Buyer</div>
+        </div>
+        <div class="row">
+          <span class="pill" id="saldoPill">Saldo: Rp 0</span>
+          <button type="button" class="ghost" onclick="logout()">Keluar</button>
         </div>
       </div>
-      <div class="row">
-        <span class="pill" id="buyerSaldo">Saldo: Rp 0</span>
-        <button onclick="openModal('depositModal')">+ Deposit</button>
-        <button class="ghost" onclick="logout()">Keluar</button>
-      </div>
-    </div>
 
-    <div class="card">
-      <img id="posterImg" class="poster hidden" alt="Poster Web Canus" />
-      <div id="posterFallback" class="poster-fallback">
-        <div style="font-size:22px; font-weight:800;">NOKOS MURAH &amp; AMAN HANYA DI WEB CANUS</div>
-        <div class="muted" style="margin-top:6px;">Proses cepat • Pilihan Nokos Fresh &amp; Nokos Badak • Refund otomatis jika batal</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="row" style="margin-bottom:10px;">
-        <div class="brand">
-          <span class="js-wa-logo"></span>
+      <!-- BUYER VIEW -->
+      <div id="buyerView" class="hidden">
+        <div class="card row">
           <div>
-            <div style="font-weight:700;">Nokos WhatsApp (+62)</div>
-            <div class="muted">Pilih jenis nokos sesuai kebutuhanmu</div>
+            <strong>Deposit Saldo</strong>
+            <div class="muted">Minimal deposit Rp 2.000</div>
           </div>
+          <button type="button" onclick="openModal('depositModal')">Request Deposit</button>
+        </div>
+
+        <div class="card">
+          <strong>Produk Nokos</strong>
+          <div id="buyerProducts" class="grid2" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="card">
+          <strong>Riwayat Pesanan</strong>
+          <div id="buyerOrders" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="card">
+          <strong>Riwayat Deposit</strong>
+          <div id="buyerDeposits" style="margin-top:10px;"></div>
         </div>
       </div>
-      <div class="grid2" id="productList"></div>
-    </div>
 
-    <div class="card">
-      <div style="font-weight:700; margin-bottom:6px;">Pesanan &amp; Riwayat OTP</div>
-      <div id="buyerOrders"></div>
-    </div>
-
-    <div class="card">
-      <div style="font-weight:700; margin-bottom:6px;">Riwayat Deposit QRIS</div>
-      <div id="buyerDeposits"></div>
+      <!-- ADMIN VIEW -->
+      <div id="adminView" class="hidden">
+        <div class="card">
+          <strong>Panel Admin</strong>
+          <div class="tabs" style="flex-wrap:wrap;">
+            <button type="button" class="tab active" onclick="setAdminTab('produk')">Produk</button>
+            <button type="button" class="tab" onclick="setAdminTab('stor')">Stor Nokos</button>
+            <button type="button" class="tab" onclick="setAdminTab('otp')">OTP</button>
+            <button type="button" class="tab" onclick="setAdminTab('depo')">Deposit</button>
+          </div>
+          <div id="admin-produk"></div>
+          <div id="admin-stor" class="hidden"></div>
+          <div id="admin-otp" class="hidden"></div>
+          <div id="admin-depo" class="hidden"></div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- ADMIN PANEL -->
-  <div id="adminView" class="wrap hidden">
-    <div class="card row">
-      <div class="brand">
-        <span class="js-brand-logo"></span>
-        <div>
-          <div style="font-weight:800;">Admin Panel — WEB CANUS</div>
-          <div class="muted">Login sebagai Canus</div>
-        </div>
-      </div>
-      <button class="ghost" onclick="logout()">Keluar</button>
-    </div>
-
-    <div class="tabs">
-      <button class="ghost" onclick="setAdminTab('produk')">Kelola Produk</button>
-      <button class="ghost" onclick="setAdminTab('stor')">Stor Nokos</button>
-      <button class="ghost" onclick="setAdminTab('otp')">Pesanan OTP</button>
-      <button class="ghost" onclick="setAdminTab('depo')">Deposit QRIS</button>
-      <button class="ghost" onclick="setAdminTab('chat')">Live Chat CS</button>
-      <button class="ghost" onclick="setAdminTab('gambar')">Pengaturan Gambar</button>
-    </div>
-
-    <div id="admin-produk" class="card"></div>
-    <div id="admin-stor" class="card hidden"></div>
-    <div id="admin-otp" class="card hidden"></div>
-    <div id="admin-depo" class="card hidden"></div>
-    <div id="admin-chat" class="card hidden"></div>
-    <div id="admin-gambar" class="card hidden"></div>
-  </div>
-
-  <!-- DEPOSIT MODAL -->
-  <div id="depositModal" class="hidden" style="position:fixed; inset:0; background:rgba(0,0,0,0.7); display:grid; place-items:center; padding:16px; z-index:60;">
-    <div class="card" style="width:100%; max-width:420px; margin:0;">
+  <!-- MODAL DEPOSIT -->
+  <div id="depositModal" class="modal hidden">
+    <div class="card modal-card">
+      <strong>Request Deposit</strong>
+      <label for="depoAmount">Nominal (Rp)</label>
+      <input id="depoAmount" type="number" min="2000" step="500" placeholder="Contoh: 10000" />
       <div class="row">
-        <div style="font-weight:700;">Deposit QRIS (Min. Rp 2.000)</div>
-        <button class="ghost" onclick="closeModal('depositModal')">Tutup</button>
+        <button type="button" onclick="requestDeposit()">Kirim</button>
+        <button type="button" class="ghost" onclick="closeModal('depositModal')">Batal</button>
       </div>
-      <label class="muted">Nominal Deposit (Rp)</label>
-      <input id="depoAmount" type="number" min="2000" value="2000" />
-      <button class="wa" style="width:100%;" onclick="requestDeposit()">Ajukan Deposit ke Admin</button>
     </div>
   </div>
 
-  <!-- FLOATING CS -->
-  <button id="csFab" class="cs-fab hidden" onclick="toggleCs()">💬</button>
-  <div id="csBox" class="cs-box hidden">
-    <div class="row" style="margin-bottom:8px;">
-      <strong style="font-size:14px;">CS WEB CANUS</strong>
-      <button class="ghost" style="padding:4px 8px;" onclick="toggleCs()">✕</button>
-    </div>
-    <div id="csMessages" class="msgs"></div>
-    <div class="row" style="gap:6px;">
-      <input id="csInput" placeholder="Tulis pesan..." style="margin:0; flex:1;" />
-      <button onclick="sendCsMsg('buyer')">Kirim</button>
-    </div>
-  </div>
+  <div id="toast" class="toast hidden"></div>
 
   <script>
-    const KEY = 'WEB_CANUS_DB_V1';
-    const SVG_BRAND = `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/><text x="32" y="41" text-anchor="middle" fill="#38bdf8" font-size="26" font-weight="800">C</text></svg>`;
-    const SVG_WA = `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#22c55e"/><path fill="#fff" d="M44 38c-.6-.3-3.5-1.7-4-1.9-.5-.2-.9-.3-1.3.3-.4.6-1.5 1.9-1.8 2.3-.3.4-.7.4-1.3.1-3.4-1.7-5.6-3-7.8-6.8-.6-1 .6-.9 1.7-3.1.2-.4.1-.8-.1-1.1-.2-.3-1.3-3.1-1.8-4.2-.5-1.1-1-1-1.3-1h-1.1c-.4 0-1 .1-1.5.7-.5.6-2 1.9-2 4.7s2 5.4 2.3 5.8c.3.4 3.9 6 9.5 8.4 5.6 2.4 5.6 1.6 6.6 1.5 1-.1 3.5-1.4 4-2.8.5-1.4.5-2.6.3-2.8-.2-.2-.5-.3-1.1-.6z"/></svg>`;
+    const STORAGE_KEY = 'web_canus_db_v1';
+    const ADMIN_USER = 'Canus';
+    const ADMIN_PASS = 'Canusx44';
 
-    const defaultDb = () => ({
-      users: {},
-      session: null,
-      assets: { brand: '', poster: '', wa: '' },
-      products: {
-        fresh: { name: 'Nokos Fresh', price: 5000, stock: 2, numbers: ['628123450001', '628123450002'] },
-        badak: { name: 'Nokos Badak', price: 3500, stock: 2, numbers: ['628123450101', '628123450102'] }
-      },
-      orders: [],
-      deposits: [],
-      chats: []
-    });
-
-    let db = loadDb();
     let authMode = 'login';
     let adminTab = 'produk';
 
+    function defaultDb() {
+      return {
+        session: null,
+        users: {
+          [ADMIN_USER]: { password: ADMIN_PASS, role: 'admin', saldo: 0 }
+        },
+        products: {
+          fresh: { name: 'Nokos Fresh', price: 15000, stock: ['6281234567890'] },
+          badak: { name: 'Nokos Badak', price: 25000, stock: ['6289876543210'] }
+        },
+        orders: [],
+        deposits: []
+      };
+    }
+
     function loadDb() {
       try {
-        const raw = localStorage.getItem(KEY);
-        return raw ? { ...defaultDb(), ...JSON.parse(raw) } : defaultDb();
-      } catch { return defaultDb(); }
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultDb();
+        const parsed = JSON.parse(raw);
+        const base = defaultDb();
+        parsed.users = Object.assign({}, base.users, parsed.users || {});
+        parsed.products = Object.assign({}, base.products, parsed.products || {});
+        parsed.orders = Array.isArray(parsed.orders) ? parsed.orders : [];
+        parsed.deposits = Array.isArray(parsed.deposits) ? parsed.deposits : [];
+        return parsed;
+      } catch {
+        return defaultDb();
+      }
     }
-    function saveDb() { localStorage.setItem(KEY, JSON.stringify(db)); }
-    function fmtRp(n) { return 'Rp ' + Number(n || 0).toLocaleString('id-ID'); }
+
+    let db = loadDb();
+
+    function saveDb() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    }
+
     function toast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.remove('hidden');
-      clearTimeout(window._t);
-      window._t = setTimeout(() => el.classList.add('hidden'), 2600);
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.add('hidden'), 2600);
     }
 
-    function setAuthMode(mode) {
+    function formatRp(n) {
+      return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+    }
+
+    function switchAuth(mode) {
       authMode = mode;
-      document.getElementById('authSubmit').textContent = mode === 'login' ? 'Masuk' : 'Daftar Akun Buyer';
-      document.getElementById('tabLogin').classList.toggle('ghost', mode !== 'login');
-      document.getElementById('tabReg').classList.toggle('ghost', mode !== 'register');
+      document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
+      document.getElementById('authSubmit').textContent = mode === 'login' ? 'Masuk' : 'Daftar Buyer';
+      document.getElementById('authPass').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
     }
 
-    function submitAuth() {
-      const u = document.getElementById('authUser').value.trim();
-      const p = document.getElementById('authPass').value;
-      if (!u || !p) return toast('Isi username & password dulu.');
+    function handleAuth(e) {
+      e.preventDefault();
+      const user = document.getElementById('authUser').value.trim();
+      const pass = document.getElementById('authPass').value;
+      if (!user || !pass) return toast('Isi username dan password.');
 
-      if (u === 'Canus' && p === 'Canusx44') {
-        db.session = { role: 'admin', user: 'Canus' };
-        saveDb();
-        return render();
-      }
       if (authMode === 'register') {
-        if (db.users[u]) return toast('Username sudah dipakai.');
-        db.users[u] = { password: p, saldo: 0 };
-        db.session = { role: 'buyer', user: u };
+        if (db.users[user]) return toast('Username sudah dipakai.');
+        db.users[user] = { password: pass, role: 'buyer', saldo: 0 };
+        db.session = { user, role: 'buyer' };
         saveDb();
         toast('Akun buyer berhasil dibuat.');
-        return render();
+        renderApp();
+        return;
       }
-      if (!db.users[u] || db.users[u].password !== p) return toast('Username atau password salah.');
-      db.session = { role: 'buyer', user: u };
+
+      const acc = db.users[user];
+      if (!acc || acc.password !== pass) {
+        return toast('Username atau password salah.');
+      }
+      db.session = { user, role: acc.role };
       saveDb();
-      render();
+      toast('Berhasil masuk.');
+      renderApp();
     }
 
     function logout() {
       db.session = null;
       saveDb();
-      document.getElementById('csBox').classList.add('hidden');
-      render();
+      renderApp();
     }
 
-    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
-    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
 
-    function renderAssets() {
-      const brandHtml = db.assets.brand ? `<img src="${db.assets.brand}" alt="Logo" />` : SVG_BRAND;
-      const waHtml = db.assets.wa ? `<img src="${db.assets.wa}" alt="WA" />` : SVG_WA;
-      document.querySelectorAll('.js-brand-logo').forEach(el => el.innerHTML = brandHtml);
-      document.querySelectorAll('.js-wa-logo').forEach(el => el.innerHTML = waHtml);
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
 
-      const poster = document.getElementById('posterImg');
-      const fallback = document.getElementById('posterFallback');
-      if (db.assets.poster) {
-        poster.src = db.assets.poster;
-        poster.classList.remove('hidden');
-        fallback.classList.add('hidden');
+    function renderApp() {
+      const loggedIn = Boolean(db.session && db.users[db.session.user]);
+      document.getElementById('authView').classList.toggle('hidden', loggedIn);
+      document.getElementById('appView').classList.toggle('hidden', !loggedIn);
+      if (!loggedIn) return;
+
+      const u = db.session.user;
+      const acc = db.users[u];
+      document.getElementById('greetUser').textContent = 'Halo, ' + u;
+      document.getElementById('roleBadge').textContent = acc.role === 'admin' ? 'Admin' : 'Buyer';
+      document.getElementById('saldoPill').textContent = 'Saldo: ' + formatRp(acc.saldo);
+
+      const isAdmin = acc.role === 'admin';
+      document.getElementById('adminView').classList.toggle('hidden', !isAdmin);
+      document.getElementById('buyerView').classList.toggle('hidden', isAdmin);
+
+      if (isAdmin) {
+        renderAdmin();
       } else {
-        poster.classList.add('hidden');
-        fallback.classList.remove('hidden');
+        renderBuyer();
       }
     }
 
-    function render() {
-      renderAssets();
-      const s = db.session;
-      document.getElementById('authView').classList.toggle('hidden', !!s);
-      document.getElementById('buyerView').classList.toggle('hidden', !(s && s.role === 'buyer'));
-      document.getElementById('adminView').classList.toggle('hidden', !(s && s.role === 'admin'));
-      document.getElementById('csFab').classList.toggle('hidden', !(s && s.role === 'buyer'));
-
-      if (s && s.role === 'buyer') renderBuyer();
-      if (s && s.role === 'admin') renderAdmin();
-    }
-
-    function renderBuyer() {
+    function buyProduct(key) {
       const u = db.session.user;
-      const user = db.users[u];
-      document.getElementById('buyerGreeting').textContent = 'Halo, ' + u;
-      document.getElementById('buyerSaldo').textContent = 'Saldo: ' + fmtRp(user.saldo);
+      const acc = db.users[u];
+      const prod = db.products[key];
+      if (!prod || prod.stock.length === 0) return toast('Stok habis.');
+      if (acc.saldo < prod.price) return toast('Saldo tidak cukup.');
 
-      const pBox = document.getElementById('productList');
-      pBox.innerHTML = ['fresh', 'badak'].map(k => {
-        const p = db.products[k];
-        const totalStok = Math.max(p.stock, p.numbers.length);
-        return `
-          <div class="item">
-            <div style="font-weight:700; font-size:16px;">${p.name}</div>
-            <div class="muted">Harga: <strong>${fmtRp(p.price)}</strong> • Stok: <strong>${totalStok}</strong></div>
-            <button class="wa" style="margin-top:10px; width:100%;" ${totalStok <= 0 ? 'disabled' : ''} onclick="buyNokos('${k}')">
-              ${totalStok <= 0 ? 'Stok Habis' : 'Beli ' + p.name}
-            </button>
-          </div>`;
-      }).join('');
-
-      const myOrders = db.orders.filter(o => o.buyer === u).reverse();
-      document.getElementById('buyerOrders').innerHTML = myOrders.length ? myOrders.map(o => `
-        <div class="item">
-          <div class="row">
-            <div><strong>${o.productName}</strong> — <code>+${o.number}</code></div>
-            <span class="pill">${o.status}</span>
-          </div>
-          <div class="muted" style="margin-top:4px;">
-            ${o.status === 'Menunggu OTP' ? 'Menunggu kode OTP dari Admin...' : o.otp ? 'Kode OTP: <strong>' + o.otp + '</strong>' : 'Saldo di-refund: ' + fmtRp(o.price)}
-          </div>
-          ${o.status === 'Menunggu OTP' ? `<button class="danger" style="margin-top:8px;" onclick="cancelOrder('${o.id}')">Batal &amp; Refund Saldo</button>` : ''}
-        </div>`).join('') : '<div class="muted">Belum ada pesanan.</div>';
-
-      const myDeps = db.deposits.filter(d => d.buyer === u).reverse();
-      document.getElementById('buyerDeposits').innerHTML = myDeps.length ? myDeps.map(d => `
-        <div class="item">
-          <div class="row">
-            <div><strong>${fmtRp(d.amount)}</strong></div>
-            <span class="pill">${d.status}</span>
-          </div>
-          ${d.qris ? `<img src="${d.qris}" style="width:180px; border-radius:10px; margin-top:8px; display:block;" />` : '<div class="muted" style="margin-top:4px;">Menunggu QRIS dikirim Admin...</div>'}
-          ${d.status === 'Pending' ? `<button class="danger" style="margin-top:8px;" onclick="cancelDeposit('${d.id}')">Batalkan Deposit</button>` : ''}
-        </div>`).join('') : '<div class="muted">Belum ada deposit.</div>';
-
-      renderChats();
-    }
-
-    function buyNokos(type) {
-      const u = db.session.user;
-      const user = db.users[u];
-      const p = db.products[type];
-      const totalStok = Math.max(p.stock, p.numbers.length);
-      if (totalStok <= 0) return toast('Stok habis.');
-      if (user.saldo < p.price) return toast('Saldo tidak cukup. Silakan deposit.');
-
-      const num = p.numbers.shift() || ('628' + Math.floor(100000000 + Math.random() * 899999999));
-      p.stock = Math.max(0, totalStok - 1);
-      user.saldo -= p.price;
-
-      db.orders.push({
+      const number = prod.stock.shift();
+      acc.saldo -= prod.price;
+      db.orders.unshift({
         id: 'ORD-' + Date.now(),
         buyer: u,
-        type,
-        productName: p.name,
-        price: p.price,
-        number: num,
+        product: prod.name,
+        number,
+        price: prod.price,
         status: 'Menunggu OTP',
         otp: ''
       });
       saveDb();
-      toast('Nomor diberikan. Menunggu kode OTP.');
-      renderBuyer();
+      toast('Pesanan dibuat. Menunggu OTP.');
+      renderApp();
     }
 
     function cancelOrder(id) {
@@ -412,57 +379,176 @@
     function requestDeposit() {
       const amount = Number(document.getElementById('depoAmount').value);
       if (!amount || amount < 2000) return toast('Minimal deposit Rp 2.000.');
-      db.deposits.push({
+      db.deposits.unshift({
         id: 'DEP-' + Date.now(),
         buyer: db.session.user,
         amount,
-        status: 'Pending',
-        qris: ''
+        status: 'Pending'
       });
       saveDb();
+      document.getElementById('depoAmount').value = '';
       closeModal('depositModal');
       toast('Permintaan deposit dikirim ke Admin.');
       renderBuyer();
     }
 
-    function cancelDeposit(id) {
-      const d = db.deposits.find(x => x.id === id);
-      if (!d || d.status !== 'Pending') return;
-      d.status = 'Dibatalkan';
-      saveDb();
-      renderBuyer();
+    function renderBuyer() {
+      const u = db.session.user;
+      const prodEl = document.getElementById('buyerProducts');
+      prodEl.innerHTML = Object.keys(db.products).map(k => {
+        const p = db.products[k];
+        return `
+          <div class="item">
+            <strong>${p.name}</strong>
+            <div class="muted">${formatRp(p.price)} • Stok: ${p.stock.length}</div>
+            <button type="button" style="margin-top:8px;width:100%;" onclick="buyProduct('${k}')" ${p.stock.length === 0 ? 'disabled' : ''}>
+              Beli Sekarang
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      const myOrders = db.orders.filter(o => o.buyer === u);
+      document.getElementById('buyerOrders').innerHTML = myOrders.length
+        ? myOrders.map(o => `
+            <div class="item row">
+              <div>
+                <strong>${o.product}</strong> (${o.number})
+                <div class="muted">${o.status}${o.otp ? ' • OTP: <strong>' + o.otp + '</strong>' : ''}</div>
+              </div>
+              ${o.status === 'Menunggu OTP' ? `<button type="button" class="danger" onclick="cancelOrder('${o.id}')">Batal</button>` : ''}
+            </div>
+          `).join('')
+        : '<div class="muted">Belum ada pesanan.</div>';
+
+      const myDeps = db.deposits.filter(d => d.buyer === u);
+      document.getElementById('buyerDeposits').innerHTML = myDeps.length
+        ? myDeps.map(d => `
+            <div class="item row">
+              <div>
+                <strong>${formatRp(d.amount)}</strong>
+                <div class="muted">${d.id} • ${d.status}</div>
+              </div>
+            </div>
+          `).join('')
+        : '<div class="muted">Belum ada deposit.</div>';
     }
 
     function setAdminTab(tab) {
       adminTab = tab;
-      ['produk', 'stor', 'otp', 'depo', 'chat', 'gambar'].forEach(t => {
+      ['produk', 'stor', 'otp', 'depo'].forEach(t => {
         document.getElementById('admin-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('#adminView .tab').forEach((btn, i) => {
+        const names = ['produk', 'stor', 'otp', 'depo'];
+        btn.classList.toggle('active', names[i] === tab);
       });
       renderAdmin();
     }
 
-    function renderAdmin() {
-      // Produk
-      document.getElementById('admin-produk').innerHTML = `
-        <div style="font-weight:700; margin-bottom:8px;">Ubah Harga Satuan &amp; Stok</div>
-        ${['fresh', 'badak'].map(k => `
-          <div class="item">
-            <strong>${db.products[k].name}</strong>
-            <div class="grid2">
-              <div><label class="muted">Harga (Rp)</label><input id="price-${k}" type="number" value="${db.products[k].price}" /></div>
-              <div><label class="muted">Stok</label><input id="stock-${k}" type="number" value="${db.products[k].stock}" /></div>
-            </div>
-            <button onclick="saveProduct('${k}')">Simpan ${db.products[k].name}</button>
-          </div>`).join('')}`;
+    function saveProduct(k) {
+      const price = Number(document.getElementById('price-' + k).value);
+      if (!price || price < 0) return toast('Harga tidak valid.');
+      db.products[k].price = price;
+      saveDb();
+      toast('Harga diperbarui.');
+      renderAdmin();
+    }
 
-      // Stor Nokos
+    function addStock() {
+      const k = document.getElementById('storType').value;
+      const lines = document.getElementById('storNumbers').value
+        .split(/\r?\n|,/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      if (!lines.length) return toast('Masukkan minimal 1 nomor.');
+      db.products[k].stock.push(...lines);
+      document.getElementById('storNumbers').value = '';
+      saveDb();
+      toast(lines.length + ' nomor ditambahkan.');
+      renderAdmin();
+    }
+
+    function sendOtp(id) {
+      const input = document.getElementById('otp-' + id);
+      const code = input ? input.value.trim() : '';
+      if (!code) return toast('Masukkan kode OTP.');
+      const o = db.orders.find(x => x.id === id);
+      if (!o) return;
+      o.otp = code;
+      o.status = 'Selesai';
+      saveDb();
+      toast('OTP dikirim.');
+      renderAdmin();
+    }
+
+    function approveDeposit(id, accept) {
+      const d = db.deposits.find(x => x.id === id);
+      if (!d || d.status !== 'Pending') return;
+      if (accept) {
+        db.users[d.buyer].saldo += d.amount;
+        d.status = 'Disetujui';
+      } else {
+        d.status = 'Ditolak';
+      }
+      saveDb();
+      toast('Status deposit diperbarui.');
+      renderAdmin();
+    }
+
+    function renderAdmin() {
+      document.getElementById('admin-produk').innerHTML = Object.keys(db.products).map(k => {
+        const p = db.products[k];
+        return `
+          <div class="item">
+            <strong>${p.name}</strong> <span class="muted">(Stok: ${p.stock.length})</span>
+            <label for="price-${k}">Harga (Rp)</label>
+            <input id="price-${k}" type="number" value="${p.price}" />
+            <button type="button" onclick="saveProduct('${k}')">Simpan ${p.name}</button>
+          </div>
+        `;
+      }).join('');
+
       document.getElementById('admin-stor').innerHTML = `
-        <div style="font-weight:700; margin-bottom:8px;">Stor Nomor Nokos</div>
-        <label class="muted">Kategori</label>
+        <label for="storType">Kategori</label>
         <select id="storType">
           <option value="fresh">Nokos Fresh</option>
           <option value="badak">Nokos Badak</option>
         </select>
-        <label class="muted">Daftar Nomor (satu nomor per baris)</label>
-        <textarea id="storNumbers" rows="4" placeholder="628123456789&#10;628987654321"></textarea>
-        <but
+        <label for="storNumbers">Daftar Nomor (satu nomor per baris)</label>
+        <textarea id="storNumbers" rows="4" placeholder="6281234567890"></textarea>
+        <button type="button" onclick="addStock()">Simpan Stok</button>
+      `;
+
+      document.getElementById('admin-otp').innerHTML = db.orders.length
+        ? db.orders.map(o => `
+            <div class="item">
+              <strong>${o.buyer}</strong> • ${o.product} (${o.number}) • <span class="muted">${o.status}</span>
+              <input id="otp-${o.id}" type="text" value="${o.otp || ''}" placeholder="Kode OTP" />
+              <button type="button" onclick="sendOtp('${o.id}')">Kirim OTP</button>
+            </div>
+          `).join('')
+        : '<div class="muted">Belum ada pesanan.</div>';
+
+      document.getElementById('admin-depo').innerHTML = db.deposits.length
+        ? db.deposits.map(d => `
+            <div class="item row">
+              <div>
+                <strong>${d.buyer}</strong> • ${formatRp(d.amount)}
+                <div class="muted">${d.id} • ${d.status}</div>
+              </div>
+              ${d.status === 'Pending' ? `
+                <div class="row">
+                  <button type="button" class="wa" onclick="approveDeposit('${d.id}', true)">Setujui</button>
+                  <button type="button" class="danger" onclick="approveDeposit('${d.id}', false)">Tolak</button>
+                </div>
+              ` : ''}
+            </div>
+          `).join('')
+        : '<div class="muted">Belum ada permintaan deposit.</div>';
+    }
+
+    renderApp();
+  </script>
+</body>
+</html>
