@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WEB CANUS — Nokos WhatsApp Indonesia</title>
+  <title>NOKOS VERCEL — Platform Nokos WhatsApp</title>
   <style>
     :root{
-      --bg:#060814;--bg2:#0d1228;--card:rgba(16,22,44,.88);
-      --border:rgba(139,92,246,.30);--text:#f1f5ff;--muted:#9aa7cc;
+      --bg:#050814;--bg2:#0d132a;--card:rgba(16,22,44,.90);
+      --border:rgba(139,92,246,.32);--text:#f1f5ff;--muted:#9aa7cc;
       --purple:#7c3aed;--blue:#2563eb;--cyan:#38bdf8;--wa:#22c55e;
       --ok:#10b981;--warn:#f59e0b;--danger:#ef4444;
     }
@@ -15,18 +15,48 @@
     body{
       margin:0;min-height:100vh;color:var(--text);
       background:
-        radial-gradient(circle at 15% 10%,rgba(124,58,237,.32),transparent 42%),
-        radial-gradient(circle at 85% 25%,rgba(37,99,235,.26),transparent 45%),
+        radial-gradient(circle at 12% 8%,rgba(124,58,237,.35),transparent 42%),
+        radial-gradient(circle at 88% 22%,rgba(37,99,235,.28),transparent 45%),
         linear-gradient(180deg,var(--bg),var(--bg2));
-      padding:14px 14px 104px;
+      padding:64px 14px 104px;
     }
     .wrap{max-width:580px;margin:0 auto}
     .card{
       background:var(--card);border:1px solid var(--border);border-radius:18px;
       padding:16px;margin-bottom:14px;backdrop-filter:blur(14px);
-      box-shadow:0 14px 36px rgba(0,0,0,.38);
+      box-shadow:0 14px 36px rgba(0,0,0,.40);
     }
     .row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+    /* Animasi Hidup */
+    @keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+    @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.35)}}
+    @keyframes csFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.04)}}
+    @keyframes csPulse{0%{box-shadow:0 0 0 0 rgba(56,189,248,.65)}70%{box-shadow:0 0 0 16px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes glowPoster{0%,100%{box-shadow:0 0 18px rgba(56,189,248,.22)}50%{box-shadow:0 0 28px rgba(124,58,237,.42)}}
+
+    .live-logo{animation:floatSlow 3.6s ease-in-out infinite}
+    .live-wa{animation:floatSlow 2.8s ease-in-out infinite}
+    .live-poster{animation:glowPoster 4s ease-in-out infinite}
+    .online-badge{
+      display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;
+      background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.42);
+      color:#6ee7b7;font-size:11px;font-weight:700;margin-top:3px;
+    }
+    .online-dot{width:7px;height:7px;border-radius:999px;background:#10b981;animation:pulseDot 1.6s infinite}
+
+    /* Notif Order Acak di Atas */
+    .social-top{
+      position:fixed;top:12px;left:50%;transform:translateX(-50%);
+      width:min(440px,calc(100vw - 24px));z-index:95;
+      background:rgba(9,15,34,.96);border:1px solid rgba(56,189,248,.5);
+      border-radius:14px;padding:10px 14px;font-size:12.5px;
+      box-shadow:0 12px 28px rgba(0,0,0,.55);display:flex;align-items:center;gap:10px;
+      backdrop-filter:blur(12px);
+    }
+    .social-top .sdot{width:9px;height:9px;border-radius:999px;background:#22c55e;flex-shrink:0;animation:pulseDot 1.4s infinite}
+
     .brand-hero{text-align:center;padding:6px 0}
     .brand-logo{width:68px;height:68px;border-radius:16px;object-fit:cover;border:1px solid var(--border);background:#0b1024}
     .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(8,12,26,.75);padding:5px;border-radius:12px;margin-bottom:14px}
@@ -39,21 +69,25 @@
     }
     input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
     .btn{
-      border:0;border-radius:12px;padding:12px 14px;font-weight:700;color:#fff;
+      border:0;border-radius:12px;padding:11px 14px;font-weight:700;color:#fff;
       background:linear-gradient(90deg,var(--purple),var(--blue));cursor:pointer;
-      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      display:inline-flex;align-items:center;justify-content:center;gap:7px;
     }
-    .btn.sm{padding:8px 12px;font-size:13px;border-radius:10px}
+    .btn.sm{padding:8px 12px;font-size:12.5px;border-radius:10px}
+    .btn.icon-btn{width:42px;height:42px;padding:0;border-radius:12px;font-size:18px;flex-shrink:0}
     .btn.ghost{background:rgba(255,255,255,.08);border:1px solid var(--border)}
     .btn.ok{background:var(--ok)}
     .btn.warn{background:var(--warn);color:#111827}
     .btn.danger{background:var(--danger)}
     .btn.full{width:100%}
-    .pill{padding:6px 10px;border-radius:10px;background:rgba(124,58,237,.22);border:1px solid var(--border);font-size:12px;font-weight:700}
+    .pill{padding:5px 10px;border-radius:999px;background:rgba(124,58,237,.24);border:1px solid var(--border);font-size:12px;font-weight:700}
+    .pill.success{background:rgba(16,185,129,.22);border-color:rgba(16,185,129,.5);color:#6ee7b7}
+    .pill.pending{background:rgba(245,158,11,.2);border-color:rgba(245,158,11,.45);color:#fcd34d}
+    .pill.cancel{background:rgba(239,68,68,.2);border-color:rgba(239,68,68,.45);color:#fca5a5}
     .stock-badge{background:rgba(16,185,129,.18);color:#6ee7b7;border:1px solid rgba(16,185,129,.4);padding:6px 10px;border-radius:10px;font-size:12px;font-weight:700}
     .poster{width:100%;border-radius:16px;border:1px solid var(--border);display:block;max-height:290px;object-fit:cover;background:#0b1024}
     .poster-fallback{border-radius:16px;padding:24px 16px;text-align:center;background:linear-gradient(135deg,#1d4ed8,#6d28d9);border:1px solid var(--border)}
-    .prod-card{border:1px solid var(--border);border-radius:16px;padding:16px;margin-top:12px;background:rgba(10,15,32,.78)}
+    .prod-card{border:1px solid var(--border);border-radius:16px;padding:15px;margin-top:12px;background:rgba(10,15,32,.8)}
     .prod-title{font-size:18px;font-weight:900;letter-spacing:.6px;text-transform:uppercase}
     .prod-icon{width:44px;height:44px;border-radius:12px;background:var(--wa);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;overflow:hidden}
     .prod-icon img{width:100%;height:100%;object-fit:cover}
@@ -66,27 +100,34 @@
     .stat .num{font-size:26px;font-weight:800;margin-top:6px}
     .lock-box{border:1px solid rgba(245,158,11,.45);background:rgba(245,158,11,.12);border-radius:14px;padding:14px;text-align:center}
 
+    /* Halaman Order Menunggu OTP Lebih Keren */
+    .order-hero{
+      background:linear-gradient(135deg,rgba(37,99,235,.22),rgba(124,58,237,.22));
+      border:1px solid rgba(56,189,248,.38);border-radius:16px;padding:18px;text-align:center;margin:12px 0;
+    }
+    .order-num{font-size:26px;font-weight:900;color:#38bdf8;letter-spacing:1.2px;margin:6px 0 10px}
+    .otp-panel{
+      background:rgba(6,11,26,.92);border:1px solid var(--border);border-radius:16px;
+      padding:16px;text-align:center;margin-bottom:14px;
+    }
+    .spinner{
+      width:26px;height:26px;border:3px solid rgba(56,189,248,.22);border-top-color:#38bdf8;
+      border-radius:999px;margin:0 auto 8px;animation:spin .9s linear infinite;
+    }
+    .otp-code{font-size:28px;font-weight:900;letter-spacing:3px;color:#34d399;margin:4px 0}
+
     /* CS Mengambang & Hidup */
-    @keyframes csFloat{
-      0%,100%{transform:translateY(0) scale(1)}
-      50%{transform:translateY(-7px) scale(1.04)}
-    }
-    @keyframes csPulse{
-      0%{box-shadow:0 0 0 0 rgba(56,189,248,.65)}
-      70%{box-shadow:0 0 0 16px rgba(56,189,248,0)}
-      100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}
-    }
     .cs-fab{
       position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:999px;
-      border:2px solid rgba(255,255,255,.22);
+      border:2px solid rgba(255,255,255,.25);
       background:linear-gradient(135deg,var(--purple),var(--cyan));color:#fff;
       font-size:24px;font-weight:800;cursor:pointer;z-index:80;
       animation:csFloat 3s ease-in-out infinite, csPulse 2.4s infinite;
     }
     .cs-win{
       position:fixed;right:16px;bottom:88px;width:min(360px,calc(100vw - 32px));
-      background:rgba(13,18,38,.97);border:1px solid var(--border);border-radius:18px;
-      padding:14px;z-index:85;box-shadow:0 18px 45px rgba(0,0,0,.65);
+      background:rgba(13,18,38,.98);border:1px solid var(--border);border-radius:18px;
+      padding:14px;z-index:85;box-shadow:0 18px 45px rgba(0,0,0,.68);
     }
     .chat-box{max-height:240px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:10px 0}
     .msg{padding:10px 12px;border-radius:12px;font-size:13px;max-width:86%;word-break:break-word}
@@ -94,37 +135,28 @@
     .msg.in{background:rgba(255,255,255,.09);align-self:flex-start}
     .msg.out{background:linear-gradient(90deg,var(--purple),var(--blue));align-self:flex-end}
 
-    /* Notif Order Acak */
-    .social-toast{
-      position:fixed;left:14px;bottom:18px;max-width:min(320px,calc(100vw - 102px));
-      background:rgba(10,16,34,.95);border:1px solid rgba(56,189,248,.45);
-      border-radius:14px;padding:10px 12px;font-size:12px;z-index:75;
-      box-shadow:0 12px 28px rgba(0,0,0,.45);transition:opacity .3s ease, transform .3s ease;
-    }
     .toast{
-      position:fixed;top:16px;right:16px;z-index:99;background:#0f172a;color:#fff;
-      border:1px solid var(--cyan);padding:12px 14px;border-radius:12px;font-size:13px;font-weight:600;
+      position:fixed;top:66px;right:14px;z-index:99;background:#0f172a;color:#fff;
+      border:1px solid var(--cyan);padding:11px 14px;border-radius:12px;font-size:13px;font-weight:600;
     }
     .modal{position:fixed;inset:0;background:rgba(0,0,0,.76);display:grid;place-items:center;padding:16px;z-index:90}
-    .num-box{background:#070c1c;border:1px dashed var(--cyan);border-radius:14px;padding:16px;text-align:center;margin:12px 0}
-    .num-val{font-size:24px;font-weight:900;color:#38bdf8;letter-spacing:1px}
     .qr-img{max-width:250px;width:100%;border-radius:14px;border:1px solid var(--border);display:block;margin:10px auto}
     .hidden{display:none!important}
     .muted{color:var(--muted);font-size:13px}
   </style>
 </head>
 <body>
+  <div id="socialToast" class="social-top hidden"><span class="sdot"></span><span id="socialText"></span></div>
   <div id="toast" class="toast hidden"></div>
-  <div id="socialToast" class="social-toast hidden"></div>
 
   <div class="wrap">
     <!-- AUTH -->
     <div id="authView" class="card">
       <div class="brand-hero">
-        <img id="authLogo" class="brand-logo" alt="Logo WEB CANUS" />
-        <h2 style="margin:10px 0 4px">WEB CANUS</h2>
-        <div class="pill" style="display:inline-block">NOKOS WA • AMAN • TERPERCAYA</div>
-        <p class="muted">Platform beli Nomor Kosong WhatsApp Indonesia (+62) cepat dan aman.</p>
+        <img id="authLogo" class="brand-logo live-logo" alt="Logo NOKOS VERCEL" />
+        <h2 style="margin:10px 0 4px">NOKOS VERCEL</h2>
+        <div class="online-badge"><span class="online-dot"></span><span id="authOnlineText">Online 125</span></div>
+        <p class="muted" style="margin-top:8px">Platform beli Nomor Kosong WhatsApp Indonesia (+62) cepat dan aman.</p>
       </div>
       <div class="tabs">
         <button id="tabLogin" class="tab-btn active" onclick="switchAuth('login')">Masuk</button>
@@ -147,8 +179,12 @@
       <div class="card">
         <div class="row">
           <div class="row">
-            <img id="buyerLogo" class="brand-logo" style="width:46px;height:46px;border-radius:12px" alt="Logo" />
-            <div><strong>WEB CANUS</strong><div id="buyerGreeting" class="muted">Halo</div></div>
+            <img id="buyerLogo" class="brand-logo live-logo" style="width:48px;height:48px;border-radius:12px" alt="Logo" />
+            <div>
+              <strong>NOKOS VERCEL</strong>
+              <div id="buyerGreeting" class="muted">Halo</div>
+              <div class="online-badge"><span class="online-dot"></span><span id="buyerOnlineText">Online 125</span></div>
+            </div>
           </div>
           <button class="btn sm ghost" onclick="doLogout()">Keluar</button>
         </div>
@@ -164,8 +200,8 @@
       <!-- BERANDA -->
       <div id="buyerHome">
         <div class="card">
-          <img id="posterImg" class="poster hidden" alt="Poster Promo" />
-          <div id="posterFallback" class="poster-fallback"><strong>PROMO TERBATAS • WEB NOKOS WA</strong><div class="muted" style="color:#e0e7ff">Murah • Aman • Terpercaya</div></div>
+          <img id="posterImg" class="poster live-poster hidden" alt="Poster Promo" />
+          <div id="posterFallback" class="poster-fallback live-poster"><strong>PROMO TERBATAS • NOKOS VERCEL</strong><div class="muted" style="color:#e0e7ff">Murah • Aman • Terpercaya</div></div>
         </div>
         <div class="card">
           <h3 style="margin:0 0 6px">Pilih Layanan Nokos WhatsApp</h3>
@@ -176,21 +212,23 @@
       <!-- HALAMAN ORDER KHUSUS -->
       <div id="buyerOrderPage" class="card hidden">
         <div class="row">
-          <button class="btn sm ghost" onclick="showBuyerPage('home')">← Kembali ke Beranda</button>
-          <span class="pill" id="orderPageBadge">ORDER</span>
+          <button class="btn sm ghost" onclick="showBuyerPage('home')">← Kembali</button>
+          <span class="pill" id="orderPageBadge">AKTIF</span>
         </div>
-        <h2 id="orderPageTitle" style="margin:14px 0 4px;text-transform:uppercase">NOKOS FRESH</h2>
+        <h2 id="orderPageTitle" style="margin:14px 0 2px;text-transform:uppercase">NOKOS FRESH</h2>
         <div id="orderPageId" class="muted">ID Order: -</div>
 
-        <div class="num-box">
+        <div class="order-hero">
           <div class="muted">NOMOR VIRTUAL (+62)</div>
-          <div id="orderPageNumber" class="num-val">-</div>
-          <button class="btn sm" style="margin-top:10px" onclick="copyOrderNumber()">Copy Nomor</button>
+          <div id="orderPageNumber" class="order-num">-</div>
+          <button class="btn sm" onclick="copyOrderNumber()">📋 Copy Nomor</button>
         </div>
 
-        <div class="card" style="text-align:center;margin-bottom:12px">
-          <div class="muted">Status Verifikasi</div>
-          <div id="orderPageOtp" style="font-size:20px;font-weight:800;color:#fbbf24;margin-top:4px">Menunggu OTP</div>
+        <div class="otp-panel">
+          <div id="otpSpinner" class="spinner"></div>
+          <div class="muted" id="otpStatusLabel">Menunggu kode OTP masuk...</div>
+          <div id="orderPageOtp" class="otp-code" style="color:#fbbf24">Menunggu OTP</div>
+          <button id="copyOtpBtn" class="btn sm ok hidden" style="margin-top:6px" onclick="copyOtpCode()">Copy Kode OTP</button>
         </div>
 
         <button id="orderCancelBtn" class="btn danger full" onclick="cancelActiveOrder()">Batal &amp; Refund Saldo</button>
@@ -202,16 +240,14 @@
           <button class="btn sm ghost" onclick="showBuyerPage('home')">← Kembali</button>
           <span class="pill">DEPOSIT QRIS</span>
         </div>
-
         <div id="depositLockedBox" class="lock-box hidden" style="margin-top:14px">
           <div style="font-size:18px;font-weight:900;color:#fbbf24">Sementara Deposit Tutup</div>
           <p class="muted" style="color:#fde68a;margin:8px 0 12px">Chat CS untuk Deposit Saldo</p>
           <button class="btn" onclick="openCsFromLock()">Chat CS untuk Deposit Saldo</button>
         </div>
-
         <div id="depositOpenBox">
           <h2 style="margin:14px 0 4px">Ajukan Deposit Saldo</h2>
-          <p class="muted">Minimal deposit Rp 2.000. Setelah diajukan, QRIS dan nominal langsung muncul otomatis.</p>
+          <p class="muted">Minimal deposit Rp 2.000. QRIS dan nominal langsung muncul otomatis.</p>
           <label>Nominal Deposit (Rp)</label>
           <input id="depoAmount" type="number" min="2000" value="5000" />
           <div class="quick-grid">
@@ -236,8 +272,8 @@
     <div id="adminView" class="hidden">
       <div class="card row">
         <div class="row">
-          <img id="adminLogo" class="brand-logo" style="width:46px;height:46px;border-radius:12px" alt="Logo" />
-          <div><strong>ADMIN PANEL — WEB CANUS</strong><div class="muted">Akun Admin: Canus</div></div>
+          <img id="adminLogo" class="brand-logo live-logo" style="width:46px;height:46px;border-radius:12px" alt="Logo" />
+          <div><strong>ADMIN PANEL — NOKOS VERCEL</strong><div class="muted">Akun Admin: Canus</div></div>
         </div>
         <button class="btn sm ghost" onclick="doLogout()">Keluar</button>
       </div>
@@ -259,12 +295,19 @@
             <div class="stat"><div class="muted">Total Buyer</div><div id="statBuyers" class="num">0</div></div>
             <div class="stat"><div class="muted">Pesanan OTP Aktif</div><div id="statOtp" class="num" style="color:#fbbf24">0</div></div>
             <div class="stat"><div class="muted">Deposit Pending</div><div id="statDepo" class="num" style="color:#38bdf8">0</div></div>
-            <div class="stat"><div class="muted">Total Stok Ready</div><div id="statStock" class="num" style="color:#34d399">0</div></div>
+            <div class="stat"><div class="muted">Total Stok Asli</div><div id="statStock" class="num" style="color:#34d399">0</div></div>
           </div>
           <div class="card" style="margin-top:12px">
             <div class="row">
               <div><strong>Status Deposit User</strong><div id="lockStatusText" class="muted">Terbuka</div></div>
               <button id="toggleLockBtn" class="btn warn" onclick="toggleDepositLock()">Kunci Deposit</button>
+            </div>
+          </div>
+          <div class="card">
+            <strong>Atur Jumlah Online (Hiasan)</strong>
+            <div class="row" style="margin-top:8px">
+              <input id="adminOnlineInput" type="number" min="1" style="flex:1;margin:0" />
+              <button class="btn ok" onclick="saveOnlineCount()">Simpan</button>
             </div>
           </div>
         </div>
@@ -280,7 +323,7 @@
           <input id="adjustSaldoAmt" type="number" min="1" placeholder="Contoh: 5000" />
           <div class="row" style="margin-top:10px">
             <button class="btn ok" style="flex:1" onclick="adjustUserSaldo('add')">+ Tambah Saldo</button>
-            <button class="btn danger" style="flex:1" onclick="adjustUserSaldo('sub')">- Kurangi Saldo (Min Rp 0)</button>
+            <button class="btn danger" style="flex:1" onclick="adjustUserSaldo('sub')">- Kurangi Saldo</button>
           </div>
         </div>
 
@@ -288,13 +331,13 @@
           <div class="prod-card">
             <div class="row"><strong class="prod-title">NOKOS FRESH</strong><span class="pill">WA</span></div>
             <label>Harga Satuan (Rp)</label><input id="pFreshPrice" type="number" />
-            <label>Jumlah Stock</label><input id="pFreshStock" type="number" />
+            <label>Jumlah Stock Asli</label><input id="pFreshStock" type="number" />
             <button class="btn full" style="margin-top:10px" onclick="saveProduct('fresh')">Simpan NOKOS FRESH</button>
           </div>
           <div class="prod-card">
             <div class="row"><strong class="prod-title">NOKOS BADAK</strong><span class="pill">WA</span></div>
             <label>Harga Satuan (Rp)</label><input id="pBadakPrice" type="number" />
-            <label>Jumlah Stock</label><input id="pBadakStock" type="number" />
+            <label>Jumlah Stock Asli</label><input id="pBadakStock" type="number" />
             <button class="btn full" style="margin-top:10px" onclick="saveProduct('badak')">Simpan NOKOS BADAK</button>
           </div>
         </div>
@@ -311,31 +354,23 @@
         <div id="atab-chat" class="hidden">
           <div id="adminChatUsers" class="row" style="margin-bottom:10px"></div>
           <div id="adminChatBox" class="chat-box"></div>
-          <div class="row" style="margin-bottom:8px">
+          <div class="row" style="flex-wrap:nowrap">
             <input id="adminChatInput" style="flex:1;margin:0" placeholder="Balas pesan buyer..." />
-            <button class="btn" onclick="sendAdminChat()">Kirim</button>
+            <input id="adminImgInput" type="file" accept="image/*" class="hidden" onchange="sendChatImage('admin', this)" />
+            <button class="btn ghost icon-btn" title="Kirim Gambar" onclick="adminImgInput.click()">🖼️</button>
+            <button class="btn icon-btn" title="Kirim Pesan" onclick="sendAdminChat()">➤</button>
           </div>
-          <label>Kirim Gambar dari Galeri HP</label>
-          <input type="file" accept="image/*" onchange="sendChatImage('admin', this)" />
         </div>
 
         <div id="atab-media" class="hidden">
-          <label>Upload Logo Brand (Galeri HP)</label>
-          <input type="file" accept="image/*" onchange="uploadMediaFile('logo', this)" />
+          <label>Upload Logo Brand (Galeri HP)</label><input type="file" accept="image/*" onchange="uploadMediaFile('logo', this)" />
           <label>Atau URL Logo Brand</label><input id="mLogo" placeholder="https://..." />
-
-          <label>Upload Logo WA (Galeri HP)</label>
-          <input type="file" accept="image/*" onchange="uploadMediaFile('wa', this)" />
+          <label>Upload Logo WA (Galeri HP)</label><input type="file" accept="image/*" onchange="uploadMediaFile('wa', this)" />
           <label>Atau URL Logo WA</label><input id="mWa" placeholder="https://..." />
-
-          <label>Upload Poster Baliho (Galeri HP)</label>
-          <input type="file" accept="image/*" onchange="uploadMediaFile('poster', this)" />
+          <label>Upload Poster Baliho (Galeri HP)</label><input type="file" accept="image/*" onchange="uploadMediaFile('poster', this)" />
           <label>Atau URL Poster Baliho</label><input id="mPoster" placeholder="https://..." />
-
-          <label>Upload Gambar QRIS (Galeri HP)</label>
-          <input type="file" accept="image/*" onchange="uploadMediaFile('qr', this)" />
+          <label>Upload Gambar QRIS (Galeri HP)</label><input type="file" accept="image/*" onchange="uploadMediaFile('qr', this)" />
           <label>Atau URL Gambar QRIS</label><input id="mQr" placeholder="https://..." />
-
           <div class="row" style="margin-top:14px">
             <button class="btn" onclick="saveMediaUrl()">Simpan Link Media</button>
             <button class="btn ghost" onclick="resetMedia()">Reset ke Bawaan</button>
@@ -362,18 +397,19 @@
   <button id="csFab" class="cs-fab hidden" onclick="toggleCsWin()">💬</button>
   <div id="csWin" class="cs-win hidden">
     <div class="row">
-      <div><strong>Live CS WEB CANUS</strong><div class="muted">Chat &amp; Kirim Gambar</div></div>
+      <div><strong>Live CS NOKOS VERCEL</strong><div class="muted">Chat &amp; Kirim Gambar</div></div>
       <button class="btn sm ghost" onclick="toggleCsWin()">✕</button>
     </div>
     <div id="buyerChatBox" class="chat-box"></div>
-    <div class="row" style="margin-bottom:8px">
+    <div class="row" style="flex-wrap:nowrap">
       <input id="buyerChatInput" style="flex:1;margin:0" placeholder="Ketik pesan ke Admin..." />
-      <button class="btn sm" onclick="sendBuyerChat()">➤</button>
+      <input id="buyerImgInput" type="file" accept="image/*" class="hidden" onchange="sendChatImage('buyer', this)" />
+      <button class="btn ghost icon-btn" title="Kirim Gambar" onclick="buyerImgInput.click()">🖼️</button>
+      <button class="btn icon-btn" title="Kirim Pesan" onclick="sendBuyerChat()">➤</button>
     </div>
-    <input type="file" accept="image/*" onchange="sendChatImage('buyer', this)" />
   </div>
   <script>
-    const KEY = 'WEB_CANUS_V3';
+    const KEY = 'NOKOS_VERCEL_V1';
     const def = () => ({
       users: {
         Canus: { pass: 'Canusx44', role: 'admin', balance: 0 },
@@ -381,6 +417,7 @@
       },
       session: null,
       depositLocked: false,
+      onlineCount: 125,
       products: {
         fresh: { name: 'NOKOS FRESH', price: 5000, stock: 250 },
         badak: { name: 'NOKOS BADAK', price: 8000, stock: 100 }
@@ -392,26 +429,32 @@
       ],
       deposits: [],
       orders: [],
-      chats: { Canpay: [{ from: 'admin', text: 'Halo Canpay! Selamat datang di WEB CANUS.', time: '00:00' }] },
+      chats: { Canpay: [{ from: 'admin', text: 'Halo! Selamat datang di NOKOS VERCEL.', time: '00:00' }] },
       media: { logo: 'https://imglink.cc/cdn/Qh4d3IBtbA.jpg', wa: '', poster: '', qr: '' }
     });
 
     let db = JSON.parse(localStorage.getItem(KEY) || 'null') || def();
     let authMode = 'login', activeChatUser = 'Canpay', activeOrderId = null, activeQrAmount = 0;
+    let fakeStockDrop = { fresh: 0, badak: 0 };
 
+    const toastEl = document.getElementById('toast');
     const save = () => {
       try { localStorage.setItem(KEY, JSON.stringify(db)); }
-      catch { toast('Penyimpanan browser penuh. Gunakan gambar lebih kecil.'); }
+      catch { toast('Penyimpanan penuh. Gunakan gambar lebih kecil.'); }
     };
     const rp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
     const nowTime = () => new Date().toTimeString().slice(0,5);
+    const displayStock = k => Math.max(0, db.products[k].stock - (fakeStockDrop[k] || 0));
 
     function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg; el.classList.remove('hidden');
-      clearTimeout(window._t); window._t = setTimeout(() => el.classList.add('hidden'), 2600);
+      toastEl.textContent = msg; toastEl.classList.remove('hidden');
+      clearTimeout(window._t); window._t = setTimeout(() => toastEl.classList.add('hidden'), 2600);
     }
-
+    function updateOnlineUI() {
+      const txt = 'Online ' + db.onlineCount;
+      authOnlineText.textContent = txt;
+      buyerOnlineText.textContent = txt;
+    }
     function compressImage(file, maxW = 720, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -425,197 +468,139 @@
             canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
             resolve(canvas.toDataURL('image/jpeg', quality));
           };
-          img.onerror = reject;
-          img.src = e.target.result;
+          img.onerror = reject; img.src = e.target.result;
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        reader.onerror = reject; reader.readAsDataURL(file);
       });
     }
-
     function switchAuth(m) {
       authMode = m;
-      tabLogin.classList.toggle('active', m === 'login');
-      tabReg.classList.toggle('active', m === 'reg');
-      loginForm.classList.toggle('hidden', m !== 'login');
-      regForm.classList.toggle('hidden', m !== 'reg');
+      tabLogin.classList.toggle('active', m === 'login'); tabReg.classList.toggle('active', m === 'reg');
+      loginForm.classList.toggle('hidden', m !== 'login'); regForm.classList.toggle('hidden', m !== 'reg');
     }
     function doLogin() {
-      const u = loginUser.value.trim(), p = loginPass.value;
-      const acc = db.users[u];
+      const u = loginUser.value.trim(), p = loginPass.value, acc = db.users[u];
       if (!acc || acc.pass !== p) return toast('Username atau password salah.');
-      db.session = { user: u, role: acc.role }; save();
-      toast(acc.role === 'admin' ? 'Selamat datang Admin Canus.' : 'Selamat datang, ' + u + '!');
-      renderAll();
+      db.session = { user: u, role: acc.role }; save(); renderAll();
     }
     function doRegister() {
       const u = regUser.value.trim(), p = regPass.value;
-      if (!u || p.length < 4) return toast('Username wajib diisi & password min 4 karakter.');
+      if (!u || p.length < 4) return toast('Username wajib & password min 4 karakter.');
       if (db.users[u]) return toast('Username sudah dipakai.');
       db.users[u] = { pass: p, role: 'buyer', balance: 0 };
-      db.chats[u] = [{ from: 'admin', text: 'Halo ' + u + '! Selamat datang di WEB CANUS.', time: nowTime() }];
-      db.session = { user: u, role: 'buyer' }; save();
-      toast('Akun berhasil dibuat!'); renderAll();
+      db.chats[u] = [{ from: 'admin', text: 'Halo ' + u + '! Selamat datang di NOKOS VERCEL.', time: nowTime() }];
+      db.session = { user: u, role: 'buyer' }; save(); renderAll();
     }
     function doLogout() { db.session = null; save(); csWin.classList.add('hidden'); renderAll(); }
 
     function applyMedia() {
       [authLogo, buyerLogo, adminLogo].forEach(img => {
-        if (db.media.logo) { img.src = db.media.logo; img.classList.remove('hidden'); }
-        else img.classList.add('hidden');
+        if (db.media.logo) { img.src = db.media.logo; img.classList.remove('hidden'); } else img.classList.add('hidden');
       });
       if (db.media.poster) { posterImg.src = db.media.poster; posterImg.classList.remove('hidden'); posterFallback.classList.add('hidden'); }
       else { posterImg.classList.add('hidden'); posterFallback.classList.remove('hidden'); }
       if (db.media.qr) { qrModalImg.src = db.media.qr; qrModalImg.classList.remove('hidden'); qrModalEmpty.classList.add('hidden'); }
       else { qrModalImg.classList.add('hidden'); qrModalEmpty.classList.remove('hidden'); }
     }
-
     function showBuyerPage(p) {
-      buyerHome.classList.toggle('hidden', p !== 'home');
-      buyerOrderPage.classList.toggle('hidden', p !== 'order');
-      buyerDeposit.classList.toggle('hidden', p !== 'deposit');
-      buyerHistory.classList.toggle('hidden', p !== 'history');
+      buyerHome.classList.toggle('hidden', p !== 'home'); buyerOrderPage.classList.toggle('hidden', p !== 'order');
+      buyerDeposit.classList.toggle('hidden', p !== 'deposit'); buyerHistory.classList.toggle('hidden', p !== 'history');
       if (p === 'deposit') renderDepositState();
       if (p === 'history') renderHistory();
     }
-
     function renderDepositState() {
       depositLockedBox.classList.toggle('hidden', !db.depositLocked);
       depositOpenBox.classList.toggle('hidden', !!db.depositLocked);
     }
-
     function openCsFromLock() {
-      csWin.classList.remove('hidden');
-      buyerChatInput.value = 'Halo Admin, saya mau deposit saldo.';
-      renderBuyerChat();
+      csWin.classList.remove('hidden'); buyerChatInput.value = 'Halo Admin, saya mau deposit saldo.'; renderBuyerChat();
     }
-
     function setDepo(v) { depoAmount.value = v; }
-
     function toggleQrModal(open, amt) {
       applyMedia();
       if (typeof amt === 'number') activeQrAmount = amt;
       qrNominalText.textContent = rp(activeQrAmount || Number(depoAmount.value || 0));
       qrModal.classList.toggle('hidden', !open);
     }
-
     function submitDeposit() {
       if (db.depositLocked) return renderDepositState();
       const amt = Number(depoAmount.value);
       if (amt < 2000) return toast('Minimal deposit Rp 2.000.');
       db.deposits.unshift({ id: 'DEP-' + Date.now(), user: db.session.user, amount: amt, status: 'Pending' });
-      save();
-      toggleQrModal(true, amt);
-      toast('Deposit ' + rp(amt) + ' diajukan. Bayar sesuai nominalnya.');
-      renderHistory();
+      save(); toggleQrModal(true, amt); toast('Deposit ' + rp(amt) + ' diajukan.'); renderHistory();
     }
-
+    function cancelDeposit(id) {
+      const d = db.deposits.find(x => x.id === id);
+      if (!d || d.status !== 'Pending') return;
+      d.status = 'Dibatalkan'; save(); toast('Deposit dibatalkan.'); renderHistory();
+    }
     function buyProduct(k) {
       const u = db.session.user, acc = db.users[u], pr = db.products[k];
       if (pr.stock <= 0) return toast('Stok ' + pr.name + ' habis.');
-      if (acc.balance < pr.price) {
-        toast('Saldo tidak cukup. Silakan deposit dulu.');
-        return showBuyerPage('deposit');
-      }
-      acc.balance -= pr.price;
-      pr.stock -= 1;
-      const poolIdx = db.pool.findIndex(x => x.cat === k);
-      const num = poolIdx >= 0 ? db.pool.splice(poolIdx, 1)[0].num : '+62 8' + Math.floor(100000000 + Math.random()*899999999);
-      const order = { id: 'ORD-' + Date.now(), user: u, cat: k, item: pr.name, price: pr.price, num, otp: 'Menunggu OTP', status: 'Aktif' };
-      db.orders.unshift(order);
-      save();
-      openOrderPage(order.id);
-      renderBuyerHeader();
+      if (acc.balance < pr.price) { toast('Saldo kurang. Silakan deposit dulu.'); return showBuyerPage('deposit'); }
+      acc.balance -= pr.price; pr.stock -= 1;
+      const idx = db.pool.findIndex(x => x.cat === k);
+      const num = idx >= 0 ? db.pool.splice(idx, 1)[0].num : '+62 8' + Math.floor(100000000 + Math.random()*899999999);
+      const order = { id: 'ORD-' + Date.now(), user: u, cat: k, item: pr.name, price: pr.price, num, otp: '', status: 'Aktif' };
+      db.orders.unshift(order); save(); openOrderPage(order.id); renderBuyerHeader();
     }
-
     function openOrderPage(id) {
-      const o = db.orders.find(x => x.id === id);
-      if (!o) return;
+      const o = db.orders.find(x => x.id === id); if (!o) return;
       activeOrderId = o.id;
+      const ok = o.status === 'Success';
       orderPageBadge.textContent = o.status.toUpperCase();
+      orderPageBadge.className = 'pill ' + (ok ? 'success' : o.status === 'Aktif' ? 'pending' : 'cancel');
       orderPageTitle.textContent = o.item.toUpperCase();
       orderPageId.textContent = 'ID Order: ' + o.id + ' • ' + rp(o.price);
       orderPageNumber.textContent = o.num;
-      orderPageOtp.textContent = o.otp;
+      otpSpinner.classList.toggle('hidden', o.status !== 'Aktif');
+      otpStatusLabel.textContent = ok ? 'Kode OTP diterima (Success)' : (o.status === 'Aktif' ? 'Menunggu kode OTP masuk...' : 'Pesanan dibatalkan');
+      orderPageOtp.textContent = o.otp || (o.status === 'Aktif' ? 'Menunggu OTP' : '-');
+      orderPageOtp.style.color = ok ? '#34d399' : '#fbbf24';
+      copyOtpBtn.classList.toggle('hidden', !ok);
       orderCancelBtn.classList.toggle('hidden', o.status !== 'Aktif');
       showBuyerPage('order');
     }
-
-    function copyOrderNumber() {
-      const num = orderPageNumber.textContent;
-      navigator.clipboard?.writeText(num).catch(()=>{});
-      toast('Nomor disalin: ' + num);
-    }
-
+    function copyOrderNumber() { navigator.clipboard?.writeText(orderPageNumber.textContent).catch(()=>{}); toast('Nomor disalin!'); }
+    function copyOtpCode() { navigator.clipboard?.writeText(orderPageOtp.textContent).catch(()=>{}); toast('Kode OTP disalin!'); }
     function cancelActiveOrder() {
       const o = db.orders.find(x => x.id === activeOrderId);
       if (!o || o.status !== 'Aktif') return;
-      o.status = 'Dibatalkan (Refund)';
-      o.otp = 'Dibatalkan';
-      db.users[o.user].balance += o.price;
-      db.products[o.cat].stock += 1;
-      save();
-      toast('Pesanan dibatalkan & saldo di-refund.');
-      renderBuyerHeader();
-      openOrderPage(o.id);
+      o.status = 'Dibatalkan (Refund)'; db.users[o.user].balance += o.price; db.products[o.cat].stock += 1;
+      save(); toast('Order dibatalkan & saldo di-refund.'); renderBuyerHeader(); openOrderPage(o.id);
     }
-
     function renderBuyerHeader() {
-      const u = db.session.user;
-      buyerGreeting.textContent = 'Halo, ' + u;
-      buyerSaldo.textContent = 'Saldo: ' + rp(db.users[u].balance);
+      buyerGreeting.textContent = 'Halo, ' + db.session.user;
+      buyerSaldo.textContent = 'Saldo: ' + rp(db.users[db.session.user].balance);
+      updateOnlineUI();
     }
-
     function renderBuyer() {
       renderBuyerHeader();
-      const waIcon = db.media.wa ? `<img src="${db.media.wa}" alt="WA" />` : 'W';
+      const waIcon = db.media.wa ? `<img src="${db.media.wa}" class="live-wa" alt="WA" />` : 'W';
       productList.innerHTML = ['fresh','badak'].map(k => {
         const p = db.products[k];
-        return `<div class="prod-card">
-          <div class="row">
-            <div class="row"><div class="prod-icon">${waIcon}</div><div><div class="prod-title">${p.name.toUpperCase()}</div><div class="muted">WhatsApp +62</div></div></div>
-            <span class="stock-badge">${p.stock} Stock Tersedia</span>
-          </div>
-          <div class="price-box"><div class="muted">Harga Satuan</div><div style="font-size:24px;font-weight:800;color:#60a5fa">${rp(p.price)}</div></div>
-          <button class="btn full" onclick="buyProduct('${k}')">Beli ${p.name.toUpperCase()}</button>
-        </div>`;
+        return `<div class="prod-card"><div class="row"><div class="row"><div class="prod-icon live-wa">${waIcon}</div><div><div class="prod-title">${p.name.toUpperCase()}</div><div class="muted">WhatsApp +62</div></div></div><span class="stock-badge" id="stk-${k}">${displayStock(k)} Stock Tersedia</span></div><div class="price-box"><div class="muted">Harga Satuan</div><div style="font-size:24px;font-weight:800;color:#60a5fa">${rp(p.price)}</div></div><button class="btn full" onclick="buyProduct('${k}')">Beli ${p.name.toUpperCase()}</button></div>`;
       }).join('');
-      renderHistory();
-      renderBuyerChat();
+      renderHistory(); renderBuyerChat();
     }
-
     function renderHistory() {
-      const u = db.session.user;
-      const myOrd = db.orders.filter(o => o.user === u);
-      orderHistoryList.innerHTML = myOrd.length ? myOrd.map(o => `
-        <div class="prod-card">
-          <strong>${o.item.toUpperCase()}</strong> • ${o.status}
-          <div class="muted">${o.num} • ${o.otp}</div>
-          <button class="btn sm ghost" style="margin-top:8px" onclick="openOrderPage('${o.id}')">Buka Halaman Order</button>
-        </div>`).join('') : 'Belum ada pesanan.';
-
-      const myDep = db.deposits.filter(d => d.user === u);
-      depositHistoryList.innerHTML = myDep.length ? myDep.map(d => `
-        <div class="prod-card">
-          <strong>${rp(d.amount)}</strong> • ${d.status}
-          <div class="muted">${d.id}</div>
-          ${d.status === 'Pending' ? `<button class="btn sm ghost" style="margin-top:8px" onclick="toggleQrModal(true, ${d.amount})">Lihat QRIS (${rp(d.amount)})</button>` : ''}
-        </div>`).join('') : 'Belum ada riwayat deposit.';
+      const u = db.session.user, myOrd = db.orders.filter(o => o.user === u), myDep = db.deposits.filter(d => d.user === u);
+      orderHistoryList.innerHTML = myOrd.length ? myOrd.map(o => {
+        const cls = o.status === 'Success' ? 'success' : (o.status === 'Aktif' ? 'pending' : 'cancel');
+        return `<div class="prod-card"><div class="row"><strong>${o.item.toUpperCase()}</strong><span class="pill ${cls}">${o.status}</span></div><div class="muted" style="margin:6px 0">${o.num} • OTP: <b>${o.otp || 'Menunggu'}</b></div><button class="btn sm ghost" onclick="openOrderPage('${o.id}')">Buka Halaman Order</button></div>`;
+      }).join('') : 'Belum ada pesanan.';
+      depositHistoryList.innerHTML = myDep.length ? myDep.map(d => {
+        const cls = d.status === 'Disetujui' ? 'success' : (d.status === 'Pending' ? 'pending' : 'cancel');
+        return `<div class="prod-card"><div class="row"><strong>${rp(d.amount)}</strong><span class="pill ${cls}">${d.status}</span></div><div class="muted" style="margin:4px 0 8px">${d.id}</div>${d.status === 'Pending' ? `<div class="row"><button class="btn sm ghost" onclick="toggleQrModal(true, ${d.amount})">Lihat QRIS (${rp(d.amount)})</button><button class="btn sm danger" onclick="cancelDeposit('${d.id}')">Batal Deposit</button></div>` : ''}</div>`;
+      }).join('') : 'Belum ada riwayat deposit.';
     }
-
     function switchAdminTab(t) {
       document.querySelectorAll('.admin-tabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.atab === t));
       ['stats','otp','deposit','users','products','stock','chat','media'].forEach(id => document.getElementById('atab-' + id).classList.toggle('hidden', id !== t));
       renderAdmin();
     }
-
-    function toggleDepositLock() {
-      db.depositLocked = !db.depositLocked;
-      save();
-      toast(db.depositLocked ? 'Deposit dikunci. User melihat Deposit Tutup.' : 'Deposit dibuka kembali.');
-      renderAdmin();
-    }
-
+    function toggleDepositLock() { db.depositLocked = !db.depositLocked; save(); renderAdmin(); }
+    function saveOnlineCount() { db.onlineCount = Math.max(1, Number(adminOnlineInput.value || 125)); save(); updateOnlineUI(); toast('Jumlah online diperbarui.'); }
     function renderAdmin() {
       statBuyers.textContent = Object.values(db.users).filter(x => x.role === 'buyer').length;
       statOtp.textContent = db.orders.filter(o => o.status === 'Aktif').length;
@@ -623,24 +608,9 @@
       statStock.textContent = db.products.fresh.stock + db.products.badak.stock;
       lockStatusText.textContent = db.depositLocked ? 'Terkunci (Sementara Deposit Tutup)' : 'Terbuka';
       toggleLockBtn.textContent = db.depositLocked ? 'Buka Deposit' : 'Kunci Deposit';
-
-      adminOtpList.innerHTML = db.orders.length ? db.orders.map(o => `
-        <div class="prod-card">
-          <strong>${o.user} • ${o.item.toUpperCase()}</strong> (${o.status})
-          <div class="muted">${o.num} • OTP: ${o.otp}</div>
-          <div class="row" style="margin-top:8px">
-            <input id="otp-${o.id}" placeholder="Masukkan kode OTP" style="flex:1;margin:0" />
-            <button class="btn sm ok" onclick="sendOtp('${o.id}')">Kirim OTP</button>
-          </div>
-        </div>`).join('') : '<div class="muted">Belum ada pesanan.</div>';
-
-      adminDepoList.innerHTML = db.deposits.length ? db.deposits.map(d => `
-        <div class="prod-card">
-          <strong>${d.user} • ${rp(d.amount)}</strong> (${d.status})
-          <div class="muted">${d.id}</div>
-          ${d.status === 'Pending' ? `<div class="row" style="margin-top:8px"><button class="btn sm ok" onclick="accDepo('${d.id}',true)">Setujui</button><button class="btn sm danger" onclick="accDepo('${d.id}',false)">Tolak</button></div>` : ''}
-        </div>`).join('') : '<div class="muted">Belum ada deposit.</div>';
-
+      adminOnlineInput.value = db.onlineCount;
+      adminOtpList.innerHTML = db.orders.length ? db.orders.map(o => `<div class="prod-card"><div class="row"><strong>${o.user} • ${o.item.toUpperCase()}</strong><span class="pill ${o.status==='Success'?'success':'pending'}">${o.status}</span></div><div class="muted">${o.num} • OTP: ${o.otp || '-'}</div><div class="row" style="margin-top:8px"><input id="otp-${o.id}" placeholder="Masukkan kode OTP" style="flex:1;margin:0" /><button class="btn sm ok" onclick="sendOtp('${o.id}')">Kirim OTP</button></div></div>`).join('') : '<div class="muted">Belum ada pesanan.</div>';
+      adminDepoList.innerHTML = db.deposits.length ? db.deposits.map(d => `<div class="prod-card"><div class="row"><strong>${d.user} • ${rp(d.amount)}</strong><span class="pill ${d.status==='Disetujui'?'success':(d.status==='Pending'?'pending':'cancel')}">${d.status}</span></div><div class="muted">${d.id}</div>${d.status === 'Pending' ? `<div class="row" style="margin-top:8px"><button class="btn sm ok" onclick="accDepo('${d.id}',true)">Setujui</button><button class="btn sm danger" onclick="accDepo('${d.id}',false)">Tolak</button></div>` : ''}</div>`).join('') : '<div class="muted">Belum ada deposit.</div>';
       renderAdminUsers();
       pFreshPrice.value = db.products.fresh.price; pFreshStock.value = db.products.fresh.stock;
       pBadakPrice.value = db.products.badak.price; pBadakStock.value = db.products.badak.stock;
@@ -648,33 +618,24 @@
       mLogo.value = db.media.logo || ''; mWa.value = db.media.wa || ''; mPoster.value = db.media.poster || ''; mQr.value = db.media.qr || '';
       renderAdminChat();
     }
-
     function renderAdminUsers() {
-      const buyers = Object.keys(db.users).filter(k => db.users[k].role === 'buyer');
-      const prev = userSelect.value;
+      const buyers = Object.keys(db.users).filter(k => db.users[k].role === 'buyer'), prev = userSelect.value;
       userSelect.innerHTML = buyers.map(b => `<option value="${b}">${b}</option>`).join('');
       if (buyers.includes(prev)) userSelect.value = prev;
       const cur = userSelect.value || buyers[0];
       selectedUserSaldo.textContent = 'Saldo ' + cur + ': ' + rp(db.users[cur]?.balance || 0);
     }
-
     function adjustUserSaldo(mode) {
-      const u = userSelect.value;
-      const amt = Math.max(0, Number(adjustSaldoAmt.value || 0));
+      const u = userSelect.value, amt = Math.max(0, Number(adjustSaldoAmt.value || 0));
       if (!u || !amt) return toast('Pilih user & isi nominal.');
-      const cur = db.users[u].balance;
-      db.users[u].balance = mode === 'add' ? cur + amt : Math.max(0, cur - amt);
-      adjustSaldoAmt.value = '';
-      save();
-      toast(mode === 'add' ? 'Saldo ditambah.' : 'Saldo dikurangi (min Rp 0).');
-      renderAdminUsers();
+      db.users[u].balance = mode === 'add' ? db.users[u].balance + amt : Math.max(0, db.users[u].balance - amt);
+      adjustSaldoAmt.value = ''; save(); toast('Saldo diperbarui.'); renderAdminUsers();
     }
-
     function saveProduct(k) {
       const p = db.products[k];
       p.price = Math.max(0, Number((k==='fresh'?pFreshPrice:pBadakPrice).value || p.price));
       p.stock = Math.max(0, Number((k==='fresh'?pFreshStock:pBadakStock).value || 0));
-      save(); toast(p.name + ' disimpan.'); renderAdmin();
+      fakeStockDrop[k] = 0; save(); toast(p.name + ' disimpan.'); renderAdmin();
     }
     function addStockPool() {
       const cat = stockCat.value;
@@ -683,57 +644,35 @@
     }
     function delPool(i) { db.pool.splice(i,1); save(); renderAdmin(); }
     function accDepo(id, ok) {
-      const d = db.deposits.find(x => x.id === id);
-      if (!d || d.status !== 'Pending') return;
-      d.status = ok ? 'Disetujui' : 'Ditolak';
-      if (ok) db.users[d.user].balance += d.amount;
+      const d = db.deposits.find(x => x.id === id); if (!d || d.status !== 'Pending') return;
+      d.status = ok ? 'Disetujui' : 'Ditolak'; if (ok) db.users[d.user].balance += d.amount;
       save(); toast(ok ? 'Saldo di-ACC.' : 'Deposit ditolak.'); renderAdmin();
     }
     function sendOtp(id) {
-      const o = db.orders.find(x => x.id === id);
-      const val = document.getElementById('otp-' + id).value.trim();
+      const o = db.orders.find(x => x.id === id), val = document.getElementById('otp-' + id).value.trim();
       if (!val) return toast('Isi kode OTP.');
-      o.otp = val; o.status = 'OTP Terkirim'; save();
-      toast('OTP dikirim ke ' + o.user); renderAdmin();
+      o.otp = val; o.status = 'Success'; save(); toast('OTP terkirim (Success) ke ' + o.user); renderAdmin();
     }
-
     async function uploadMediaFile(field, input) {
-      const f = input.files?.[0];
-      if (!f) return;
+      const f = input.files?.[0]; if (!f) return;
       db.media[field] = await compressImage(f, field === 'poster' ? 900 : 640, 0.72);
-      save(); applyMedia();
-      if (db.session?.role === 'buyer') renderBuyer();
-      toast('Gambar ' + field.toUpperCase() + ' diupload.');
+      save(); applyMedia(); toast('Gambar ' + field.toUpperCase() + ' diupload.');
     }
     function saveMediaUrl() {
-      db.media = {
-        logo: mLogo.value.trim() || db.media.logo,
-        wa: mWa.value.trim() || db.media.wa,
-        poster: mPoster.value.trim() || db.media.poster,
-        qr: mQr.value.trim() || db.media.qr
-      };
+      db.media = { logo: mLogo.value.trim() || db.media.logo, wa: mWa.value.trim() || db.media.wa, poster: mPoster.value.trim() || db.media.poster, qr: mQr.value.trim() || db.media.qr };
       save(); applyMedia(); toast('Link media disimpan.');
     }
     function resetMedia() { db.media = def().media; save(); applyMedia(); renderAdmin(); toast('Media direset.'); }
-
     function toggleCsWin() { csWin.classList.toggle('hidden'); renderBuyerChat(); }
-    function renderChatList(el, list, adminViewMode) {
-      el.innerHTML = list.map(m => {
-        const isMine = adminViewMode ? m.from === 'admin' : m.from === 'buyer';
-        return `<div class="msg ${isMine?'out':'in'}">${m.text ? `<div>${m.text}</div>` : ''}${m.img ? `<img src="${m.img}" alt="media" />` : ''}<div class="muted" style="font-size:10px;margin-top:3px">${m.time}</div></div>`;
-      }).join('');
+    function renderChatList(el, list, adminMode) {
+      el.innerHTML = list.map(m => `<div class="msg ${(adminMode ? m.from==='admin' : m.from==='buyer')?'out':'in'}">${m.text?`<div>${m.text}</div>`:''}${m.img?`<img src="${m.img}" alt="media" />`:''}<div class="muted" style="font-size:10px;margin-top:3px">${m.time}</div></div>`).join('');
       el.scrollTop = el.scrollHeight;
     }
-    function renderBuyerChat() {
-      if (!db.session || db.session.role !== 'buyer') return;
-      renderChatList(buyerChatBox, db.chats[db.session.user] || [], false);
-    }
+    function renderBuyerChat() { if (db.session?.role === 'buyer') renderChatList(buyerChatBox, db.chats[db.session.user] || [], false); }
     function sendBuyerChat() {
       const t = buyerChatInput.value.trim(); if (!t) return;
-      const u = db.session.user;
-      db.chats[u] = db.chats[u] || [];
-      db.chats[u].push({ from: 'buyer', text: t, time: nowTime() });
-      buyerChatInput.value = ''; save(); renderBuyerChat();
+      const u = db.session.user; db.chats[u] = db.chats[u] || [];
+      db.chats[u].push({ from: 'buyer', text: t, time: nowTime() }); buyerChatInput.value = ''; save(); renderBuyerChat();
     }
     function renderAdminChat() {
       const buyers = Object.keys(db.users).filter(k => db.users[k].role === 'buyer');
@@ -744,51 +683,40 @@
     function sendAdminChat() {
       const t = adminChatInput.value.trim(); if (!t) return;
       db.chats[activeChatUser] = db.chats[activeChatUser] || [];
-      db.chats[activeChatUser].push({ from: 'admin', text: t, time: nowTime() });
-      adminChatInput.value = ''; save(); renderAdminChat();
+      db.chats[activeChatUser].push({ from: 'admin', text: t, time: nowTime() }); adminChatInput.value = ''; save(); renderAdminChat();
     }
     async function sendChatImage(sender, input) {
       const f = input.files?.[0]; if (!f) return;
-      const img = await compressImage(f, 640, 0.7);
-      const userKey = sender === 'buyer' ? db.session.user : activeChatUser;
-      db.chats[userKey] = db.chats[userKey] || [];
-      db.chats[userKey].push({ from: sender, text: '', img, time: nowTime() });
-      input.value = ''; save();
-      if (sender === 'buyer') renderBuyerChat(); else renderAdminChat();
+      const img = await compressImage(f, 640, 0.7), u = sender === 'buyer' ? db.session.user : activeChatUser;
+      db.chats[u] = db.chats[u] || []; db.chats[u].push({ from: sender, text: '', img, time: nowTime() });
+      input.value = ''; save(); if (sender === 'buyer') renderBuyerChat(); else renderAdminChat();
     }
-
-    // Notifikasi Order Acak Berkala (sedang: ~10-14 detik)
-    const fakeNames = ['Budi','Rizky','Ayu','Dimas','Salsa','Fajar','Nadia','Yoga','Tia','Bagus'];
-    function startSocialTicker() {
+    const gaulNames = ['Zax','Ken Store','Rasya','Mawzn','Dewa','Cakra','Vinz','RakaX','Kael','Nexo','Rizkyz','Drax'];
+    function startLiveEffects() {
       clearInterval(window._ticker);
       window._ticker = setInterval(() => {
         if (!db.session || db.session.role !== 'buyer') return;
-        const name = fakeNames[Math.floor(Math.random() * fakeNames.length)];
-        const isBadak = Math.random() > 0.5;
-        const prod = isBadak ? db.products.badak : db.products.fresh;
-        socialToast.innerHTML = `<strong>${name}</strong> baru saja order <b>${prod.name.toUpperCase()}</b> • ${rp(prod.price)}`;
-        socialToast.classList.remove('hidden');
-        setTimeout(() => socialToast.classList.add('hidden'), 4200);
-      }, 11500);
+        const name = gaulNames[Math.floor(Math.random() * gaulNames.length)];
+        const cat = Math.random() > 0.5 ? 'badak' : 'fresh', prod = db.products[cat];
+        socialText.innerHTML = `<b>${name}</b> baru saja order <b>${prod.name.toUpperCase()}</b> • ${rp(prod.price)}`;
+        socialToast.classList.remove('hidden'); setTimeout(() => socialToast.classList.add('hidden'), 4200);
+        fakeStockDrop[cat] = Math.min(8, (fakeStockDrop[cat] || 0) + 1);
+        const el = document.getElementById('stk-' + cat); if (el) el.textContent = displayStock(cat) + ' Stock Tersedia';
+      }, 11000);
+      clearInterval(window._restock);
+      window._restock = setInterval(() => {
+        ['fresh','badak'].forEach(k => { if (fakeStockDrop[k] > 0) fakeStockDrop[k] -= 1; const el = document.getElementById('stk-' + k); if (el) el.textContent = displayStock(k) + ' Stock Tersedia'; });
+        db.onlineCount = Math.max(80, db.onlineCount + (Math.random() > 0.45 ? 1 : -1)); updateOnlineUI();
+      }, 8500);
     }
-
     function renderAll() {
-      applyMedia();
-      if (!db.session) {
-        authView.classList.remove('hidden'); buyerView.classList.add('hidden'); adminView.classList.add('hidden'); csFab.classList.add('hidden'); socialToast.classList.add('hidden');
-        return;
-      }
+      applyMedia(); updateOnlineUI();
+      if (!db.session) { authView.classList.remove('hidden'); buyerView.classList.add('hidden'); adminView.classList.add('hidden'); csFab.classList.add('hidden'); socialToast.classList.add('hidden'); return; }
       authView.classList.add('hidden');
-      if (db.session.role === 'admin') {
-        adminView.classList.remove('hidden'); buyerView.classList.add('hidden'); csFab.classList.add('hidden'); socialToast.classList.add('hidden');
-        renderAdmin();
-      } else {
-        buyerView.classList.remove('hidden'); adminView.classList.add('hidden'); csFab.classList.remove('hidden');
-        renderBuyer();
-      }
+      if (db.session.role === 'admin') { adminView.classList.remove('hidden'); buyerView.classList.add('hidden'); csFab.classList.add('hidden'); socialToast.classList.add('hidden'); renderAdmin(); }
+      else { buyerView.classList.remove('hidden'); adminView.classList.add('hidden'); csFab.classList.remove('hidden'); renderBuyer(); }
     }
-    startSocialTicker();
-    renderAll();
+    startLiveEffects(); renderAll();
   </script>
 </body>
 </html>
