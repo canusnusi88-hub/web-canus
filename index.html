@@ -13,348 +13,220 @@
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            neonCyan: '#00e5ff',
-            electricViolet: '#7c3aed',
-            vibrantEmerald: '#10b981',
-            neonPink: '#ec4899',
-            deepBg: '#040712',
-          },
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+          colors: { neonCyan: '#00e5ff', electricViolet: '#7c3aed', vibrantEmerald: '#10b981', neonPink: '#ec4899', deepBg: '#040712' },
         },
       },
     };
   </script>
   <style>
     html, body { background-color: #040712; color: #f8fafc; overflow-x: hidden; }
-    @keyframes floatOrb {
-      0%, 100% { transform: translate(0px, 0px) scale(1); }
-      50% { transform: translate(20px, -22px) scale(1.05); }
+    @keyframes floatOrb { 0%, 100% { transform: translate(0,0) scale(1); } 50% { transform: translate(22px,-24px) scale(1.08); } }
+    @keyframes logoFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-5px) rotate(1.5deg); } }
+    @keyframes posterGlow {
+      0%, 100% { box-shadow: 0 16px 38px rgba(124,58,237,.32), 0 0 0 1px rgba(167,139,250,.28); }
+      50% { box-shadow: 0 20px 48px rgba(0,229,255,.24), 0 0 24px rgba(124,58,237,.45); }
     }
-    .orb-a { animation: floatOrb 13s ease-in-out infinite; }
-    .orb-b { animation: floatOrb 17s ease-in-out infinite reverse; }
-    .glass-card {
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.88), rgba(7, 13, 28, 0.94));
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-    }
-    .poster-frame {
-      background: linear-gradient(155deg, rgba(49, 24, 98, 0.92), rgba(20, 14, 48, 0.96));
-      border: 1px solid rgba(167, 139, 250, 0.35);
-      box-shadow: 0 18px 42px rgba(76, 29, 149, 0.35);
-    }
-    .dock-glass {
-      background: rgba(6, 11, 24, 0.9);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-    }
-    .btn-neon {
-      background: linear-gradient(135deg, #00e5ff 0%, #7c3aed 100%);
-      color: #040712;
-      font-weight: 800;
-      box-shadow: 0 10px 28px rgba(0, 229, 255, 0.22);
-    }
+    @keyframes shimmerSweep { 0% { transform: translateX(-130%) skewX(-18deg); } 60%, 100% { transform: translateX(240%) skewX(-18deg); } }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .orb-a { animation: floatOrb 12s ease-in-out infinite; }
+    .orb-b { animation: floatOrb 16s ease-in-out infinite reverse; }
+    .logo-alive { animation: logoFloat 3.4s ease-in-out infinite; }
+    .poster-alive { animation: posterGlow 4.2s ease-in-out infinite; }
+    .view-enter { animation: fadeSlideUp .28s ease-out both; }
+    .shimmer-wrap { position: relative; overflow: hidden; }
+    .shimmer-wrap::after { content: ""; position: absolute; inset: 0; width: 45%; background: linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent); animation: shimmerSweep 4.5s ease-in-out infinite; pointer-events: none; }
+    .glass-card { background: linear-gradient(145deg,rgba(17,26,48,.9),rgba(7,12,26,.96)); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(148,163,184,.18); box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+    .poster-frame { background: linear-gradient(155deg,rgba(67,30,128,.92),rgba(18,14,46,.97)); border: 1px solid rgba(196,181,253,.32); }
+    .dock-glass { background: rgba(7,13,28,.92); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid rgba(0,229,255,.22); box-shadow: 0 14px 36px rgba(0,0,0,.55), 0 0 22px rgba(124,58,237,.2); }
+    .btn-neon { background: linear-gradient(135deg,#00e5ff 0%,#7c3aed 55%,#ec4899 100%); color: #040712; font-weight: 800; box-shadow: 0 10px 28px rgba(0,229,255,.26); transition: transform .15s ease, filter .15s ease; }
+    .btn-neon:active { transform: scale(.97); filter: brightness(1.06); }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-neonCyan/30 selection:text-white">
   <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-    <div class="orb-a absolute -top-24 -left-24 w-72 h-72 rounded-full bg-electricViolet/25 blur-3xl"></div>
-    <div class="orb-b absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-neonCyan/20 blur-3xl"></div>
+    <div class="orb-a absolute -top-24 -left-24 w-80 h-80 rounded-full bg-electricViolet/30 blur-3xl"></div>
+    <div class="orb-b absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-neonCyan/22 blur-3xl"></div>
   </div>
   <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
   <div id="app" class="relative z-10 max-w-md mx-auto min-h-screen pb-28 px-4 pt-5"></div>
   <script>
-    const DB_KEY = 'voucherhub_canus_v4';
-    const MIN_WITHDRAW = 15000;
-
+    const DB_KEY = 'voucherhub_canus_v5', MIN_WITHDRAW = 15000;
     const DEFAULT_DB = {
       settings: {
-        siteName: 'VOUCHERHUB',
-        reward: 2000,
-        field1Label: 'Setor Vocer',
-        field1Placeholder: 'BSKN - SJAN',
-        field2Label: 'Nomor hp/catatan',
-        field2Placeholder: 'Contoh : 08123456789',
-        inputType: 'text',
-        logoUrl: '',
-        posterTitle: 'Promo Setoran Aktif',
-        posterDesc: 'Kirim setoran sesuai format & cairkan saldo ke E-Wallet favoritmu.',
-        posterUrl: '',
-        adminAvatarUrl: '',
+        siteName: 'VOUCHERHUB', reward: 2000, field1Label: 'Setor Vocer', field1Placeholder: 'BSKN - SJAN',
+        field2Label: 'Nomor hp/catatan', field2Placeholder: 'Contoh : 08123456789', inputType: 'text',
+        logoUrl: '', posterTitle: 'Promo Setoran Aktif', posterDesc: 'Kirim setoran sesuai format & cairkan saldo ke E-Wallet favoritmu.',
+        posterUrl: '', adminAvatarUrl: '', walletLogos: { DANA: '', OVO: '', GoPay: '', ShopeePay: '', LinkAja: '' },
       },
-      users: [
-        { username: 'Canus', password: 'Canus44', role: 'admin', balance: 0 },
-        { username: 'user', password: '1234', role: 'user', balance: 16000 },
-      ],
-      sessionUser: null,
-      authTab: 'login',
-      activeTab: 'home',
-      adminTab: 'deposits',
-      deposits: [
-        { id: 'DEP-1001', user: 'user', code: 'BSKN - SJAN', note: '08123456789', reward: 2000, status: 'pending', createdAt: 'Hari ini' },
-      ],
+      users: [{ username: 'Canus', password: 'Canus44', role: 'admin', balance: 0 }, { username: 'user', password: '1234', role: 'user', balance: 16000 }],
+      sessionUser: null, authTab: 'login', activeTab: 'home', adminTab: 'deposits',
+      deposits: [{ id: 'DEP-1001', user: 'user', code: 'BSKN - SJAN', note: '08123456789', reward: 2000, status: 'pending', createdAt: 'Hari ini' }],
       withdrawals: [],
     };
-
     function loadDB() {
       try {
         const raw = localStorage.getItem(DB_KEY);
         if (!raw) return structuredClone(DEFAULT_DB);
-        const parsed = JSON.parse(raw);
-        return {
-          ...structuredClone(DEFAULT_DB),
-          ...parsed,
-          settings: { ...DEFAULT_DB.settings, ...(parsed.settings || {}) },
-          users: Array.isArray(parsed.users) && parsed.users.length ? parsed.users : structuredClone(DEFAULT_DB.users),
-          deposits: Array.isArray(parsed.deposits) ? parsed.deposits : [],
-          withdrawals: Array.isArray(parsed.withdrawals) ? parsed.withdrawals : [],
-        };
-      } catch {
-        return structuredClone(DEFAULT_DB);
-      }
+        const p = JSON.parse(raw);
+        return { ...structuredClone(DEFAULT_DB), ...p, settings: { ...DEFAULT_DB.settings, ...(p.settings || {}), walletLogos: { ...DEFAULT_DB.settings.walletLogos, ...((p.settings && p.settings.walletLogos) || {}) } },
+          users: Array.isArray(p.users) && p.users.length ? p.users : structuredClone(DEFAULT_DB.users),
+          deposits: Array.isArray(p.deposits) ? p.deposits : [], withdrawals: Array.isArray(p.withdrawals) ? p.withdrawals : [] };
+      } catch { return structuredClone(DEFAULT_DB); }
     }
-
     let db = loadDB();
-    function saveDB() {
-      try { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
-      catch { showToast('Penyimpanan lokal penuh, coba pakai URL gambar.', 'error'); }
-    }
-
-    function escapeHTML(str) {
-      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    }
-    function formatRp(num) { return 'Rp ' + Number(num || 0).toLocaleString('id-ID'); }
-    function isSafeImageSrc(src) {
-      if (!src) return false;
-      const s = String(src).trim();
-      return s.startsWith('data:image/') || s.startsWith('https://') || s.startsWith('http://');
-    }
+    function saveDB() { try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch { showToast('Penyimpanan lokal penuh, coba pakai URL gambar.', 'error'); } }
+    const escapeHTML = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    const formatRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+    const isSafeImageSrc = (src) => !!src && /^(data:image\/|https?:\/\/)/i.test(String(src).trim());
     function showToast(msg, type = 'info') {
-      const box = document.getElementById('toastContainer');
-      if (!box) return;
-      const color = type === 'error' ? 'border-rose-400/50 bg-rose-950/90 text-rose-100'
-        : type === 'success' ? 'border-emerald-400/50 bg-emerald-950/90 text-emerald-100'
-        : 'border-cyan-400/50 bg-slate-900/95 text-cyan-100';
-      const el = document.createElement('div');
-      el.className = `px-4 py-2.5 rounded-2xl border text-xs font-semibold shadow-xl ${color}`;
-      el.textContent = msg;
-      box.appendChild(el);
-      setTimeout(() => el.remove(), 2800);
+      const box = document.getElementById('toastContainer'); if (!box) return;
+      const cls = type === 'error' ? 'border-rose-400/50 bg-rose-950/90 text-rose-100' : type === 'success' ? 'border-emerald-400/50 bg-emerald-950/90 text-emerald-100' : 'border-cyan-400/50 bg-slate-900/95 text-cyan-100';
+      const el = document.createElement('div'); el.className = `px-4 py-2.5 rounded-2xl border text-xs font-semibold shadow-xl ${cls}`; el.textContent = msg; box.appendChild(el); setTimeout(() => el.remove(), 2800);
     }
-
     function renderAppEmblemSVG(size = 'md') {
-      const cfg = db.settings;
-      const cls = size === 'lg' ? 'w-16 h-16' : 'w-10 h-10';
-      if (isSafeImageSrc(cfg.logoUrl)) {
-        return `<img src="${escapeHTML(cfg.logoUrl)}" alt="${escapeHTML(cfg.siteName)}" class="${cls} rounded-2xl object-cover border border-white/15 shrink-0" />`;
-      }
-      return `<svg viewBox="0 0 120 120" class="${cls} shrink-0" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="vhGrad_${size}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00e5ff" /><stop offset="55%" stop-color="#7c3aed" /><stop offset="100%" stop-color="#10b981" /></linearGradient></defs><polygon points="60,8 110,60 60,112 10,60" fill="url(#vhGrad_${size})" /><polygon points="60,18 100,60 60,102 20,60" fill="#0b132b" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" /><rect x="36" y="45" width="48" height="30" rx="7" fill="none" stroke="url(#vhGrad_${size})" stroke-width="3.5" /><circle cx="36" cy="60" r="4.2" fill="#040712" stroke="#00e5ff" stroke-width="2" /><circle cx="84" cy="60" r="4.2" fill="#040712" stroke="#10b981" stroke-width="2" /></svg>`;
+      const cfg = db.settings, cls = size === 'lg' ? 'w-16 h-16' : 'w-11 h-11';
+      if (isSafeImageSrc(cfg.logoUrl)) return `<img src="${escapeHTML(cfg.logoUrl)}" alt="${escapeHTML(cfg.siteName)}" class="${cls} logo-alive rounded-2xl object-cover border border-cyan-300/35 shrink-0 shadow-lg" />`;
+      return `<svg viewBox="0 0 120 120" class="${cls} logo-alive shrink-0 drop-shadow-[0_0_14px_rgba(0,229,255,0.45)]" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="vhG_${size}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00e5ff"/><stop offset="55%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><polygon points="60,8 110,60 60,112 10,60" fill="url(#vhG_${size})"/><polygon points="60,18 100,60 60,102 20,60" fill="#0b132b" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/><rect x="36" y="45" width="48" height="30" rx="7" fill="none" stroke="url(#vhG_${size})" stroke-width="3.5"/><circle cx="36" cy="60" r="4.2" fill="#040712" stroke="#00e5ff" stroke-width="2"/><circle cx="84" cy="60" r="4.2" fill="#040712" stroke="#10b981" stroke-width="2"/></svg>`;
     }
-
     function renderAdminPortraitSVG(size = 56) {
-      const cfg = db.settings;
-      const cls = size === 80 ? 'w-20 h-20' : 'w-12 h-12';
-      if (isSafeImageSrc(cfg.adminAvatarUrl)) {
-        return `<img src="${escapeHTML(cfg.adminAvatarUrl)}" alt="Canus" class="${cls} rounded-2xl object-cover grayscale contrast-125 border border-white/25 shrink-0" />`;
-      }
-      return `<svg viewBox="0 0 120 120" class="${cls} rounded-2xl border border-white/25 shrink-0 bg-zinc-900" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#18181b" /><circle cx="60" cy="43" r="19" fill="#e4e4e7" /><path d="M22,118 C24,88 39,76 60,76 C81,76 96,88 98,118 Z" fill="#09090b" /><polygon points="48,77 60,96 72,77" fill="#f4f4f5" /><polygon points="57,83 63,83 65,114 55,114" fill="#18181b" /></svg>`;
+      const cfg = db.settings, cls = size === 80 ? 'w-20 h-20' : 'w-12 h-12';
+      if (isSafeImageSrc(cfg.adminAvatarUrl)) return `<img src="${escapeHTML(cfg.adminAvatarUrl)}" alt="Canus" class="${cls} rounded-2xl object-cover grayscale contrast-125 border border-cyan-300/35 shrink-0" />`;
+      return `<svg viewBox="0 0 120 120" class="${cls} rounded-2xl border border-white/25 shrink-0 bg-zinc-900" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#18181b"/><circle cx="60" cy="43" r="19" fill="#e4e4e7"/><path d="M22,118 C24,88 39,76 60,76 C81,76 96,88 98,118 Z" fill="#09090b"/><polygon points="48,77 60,96 72,77" fill="#f4f4f5"/><polygon points="57,83 63,83 65,114 55,114" fill="#18181b"/></svg>`;
     }
-
     const EWALLETS = [
-      { id: 'DANA', bg: '#118EEA', text: 'DANA' },
-      { id: 'OVO', bg: '#4C3494', text: 'OVO' },
-      { id: 'GoPay', bg: '#00AA13', text: 'GOPAY' },
-      { id: 'ShopeePay', bg: '#EE4D2D', text: 'SPAY' },
-      { id: 'LinkAja', bg: '#E31E25', text: 'LINK' },
+      { id: 'DANA', bg: 'linear-gradient(145deg,#38bdf8,#118EEA)', text: 'DANA' },
+      { id: 'OVO', bg: 'linear-gradient(145deg,#7c3aed,#4C3494)', text: 'OVO' },
+      { id: 'GoPay', bg: 'linear-gradient(145deg,#34d399,#00AA13)', text: 'GOPAY' },
+      { id: 'ShopeePay', bg: 'linear-gradient(145deg,#fb7185,#EE4D2D)', text: 'SPAY' },
+      { id: 'LinkAja', bg: 'linear-gradient(145deg,#f87171,#E31E25)', text: 'LINK' },
     ];
-
-    function togglePassVisibility(inputId, btnId) {
-      const inp = document.getElementById(inputId);
-      const btn = document.getElementById(btnId);
-      if (!inp) return;
-      const isHidden = inp.type === 'password';
-      inp.type = isHidden ? 'text' : 'password';
-      if (btn) btn.textContent = isHidden ? 'Sembunyi' : 'Lihat';
+    function renderWalletIcon(w) {
+      const custom = db.settings.walletLogos?.[w.id];
+      if (isSafeImageSrc(custom)) return `<img src="${escapeHTML(custom)}" alt="${escapeHTML(w.id)}" class="w-12 h-12 rounded-full object-cover ring-2 ring-white/25 shadow-lg"/>`;
+      return `<div class="w-12 h-12 rounded-full flex items-center justify-center text-[10px] font-extrabold text-white ring-2 ring-white/25 shadow-lg" style="background:${w.bg}">${w.text}</div>`;
     }
-    function currentUser() { return db.users.find((u) => u.username === db.sessionUser) || null; }
-
+    function navIconSVG(id) {
+      const map = {
+        home: '<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>',
+        deposit: '<path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="4"/>',
+        withdraw: '<path d="M12 19V5m0 14-4-4m4 4 4-4"/><rect x="3" y="3" width="18" height="4" rx="1"/>',
+        history: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+        profile: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.4 4.7-5 8-5s6.2 1.6 8 5"/>',
+        admin: '<path d="M12 3l8 4v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V7l8-4z"/>',
+      };
+      return `<svg class="w-4 h-4 mx-auto mb-0.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">${map[id] || map.admin}</svg>`;
+    }
+    function togglePassVisibility(inputId, btnId) {
+      const inp = document.getElementById(inputId), btn = document.getElementById(btnId); if (!inp) return;
+      const h = inp.type === 'password'; inp.type = h ? 'text' : 'password'; if (btn) btn.textContent = h ? 'Sembunyi' : 'Lihat';
+    }
+    const currentUser = () => db.users.find((u) => u.username === db.sessionUser) || null;
     function renderAuth() {
       const isLogin = db.authTab === 'login';
-      return `<div class="pt-8 space-y-6"><div class="text-center space-y-3"><div class="flex justify-center">${renderAppEmblemSVG('lg')}</div><div><h1 class="text-2xl font-extrabold tracking-tight text-white">${escapeHTML(db.settings.siteName)}</h1><p class="text-xs text-slate-400 mt-1">Masuk atau daftar hanya dengan Username & Password</p></div></div><div class="glass-card rounded-3xl p-5 space-y-4"><div class="grid grid-cols-2 gap-2 bg-slate-950/80 p-1 rounded-2xl border border-white/10"><button type="button" onclick="setAuthTab('login')" class="py-2.5 rounded-xl text-xs font-bold ${isLogin ? 'btn-neon' : 'text-slate-400'}">Masuk</button><button type="button" onclick="setAuthTab('register')" class="py-2.5 rounded-xl text-xs font-bold ${!isLogin ? 'btn-neon' : 'text-slate-400'}">Daftar</button></div><form onsubmit="${isLogin ? 'handleLogin(event)' : 'handleRegister(event)'}" class="space-y-3.5"><div><label class="block text-xs font-semibold text-slate-300 mb-1.5">Username</label><input id="authUsername" type="text" required placeholder="Contoh: Canus atau user" class="w-full px-3.5 py-3 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-neonCyan" /></div><div><label class="block text-xs font-semibold text-slate-300 mb-1.5">Password</label><div class="flex gap-2"><input id="authPassword" type="password" required placeholder="Masukkan password" class="flex-1 px-3.5 py-3 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-neonCyan" /><button id="passToggleBtn" type="button" onclick="togglePassVisibility('authPassword','passToggleBtn')" class="px-3.5 rounded-xl bg-white/10 border border-white/15 text-xs font-bold text-cyan-200">Lihat</button></div></div><button type="submit" class="w-full py-3.5 rounded-2xl btn-neon text-sm">${isLogin ? 'Masuk Sekarang' : 'Buat Akun'}</button></form></div></div>`;
+      return `<div class="view-enter pt-8 space-y-6"><div class="text-center space-y-3"><div class="flex justify-center">${renderAppEmblemSVG('lg')}</div><div><h1 class="text-2xl font-extrabold tracking-tight text-white">${escapeHTML(db.settings.siteName)}</h1><p class="text-xs text-slate-400 mt-1">Masuk atau daftar hanya dengan Username & Password</p></div></div><div class="glass-card rounded-3xl p-5 space-y-4"><div class="grid grid-cols-2 gap-2 bg-slate-950/80 p-1 rounded-2xl border border-white/10"><button type="button" onclick="setAuthTab('login')" class="py-2.5 rounded-xl text-xs font-bold ${isLogin ? 'btn-neon' : 'text-slate-400'}">Masuk</button><button type="button" onclick="setAuthTab('register')" class="py-2.5 rounded-xl text-xs font-bold ${!isLogin ? 'btn-neon' : 'text-slate-400'}">Daftar</button></div><form onsubmit="${isLogin ? 'handleLogin(event)' : 'handleRegister(event)'}" class="space-y-3.5"><div><label class="block text-xs font-semibold text-slate-300 mb-1.5">Username</label><input id="authUsername" type="text" required placeholder="Contoh: Canus atau user" class="w-full px-3.5 py-3 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-neonCyan"/></div><div><label class="block text-xs font-semibold text-slate-300 mb-1.5">Password</label><div class="flex gap-2"><input id="authPassword" type="password" required placeholder="Masukkan password" class="flex-1 px-3.5 py-3 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-neonCyan"/><button id="passToggleBtn" type="button" onclick="togglePassVisibility('authPassword','passToggleBtn')" class="px-3.5 rounded-xl bg-white/10 border border-white/15 text-xs font-bold text-cyan-200">Lihat</button></div></div><button type="submit" class="w-full py-3.5 rounded-2xl btn-neon text-sm">${isLogin ? 'Masuk Sekarang' : 'Buat Akun'}</button></form></div></div>`;
     }
     function renderHome(user) {
       const cfg = db.settings;
       const posterBox = isSafeImageSrc(cfg.posterUrl)
-        ? `<img src="${escapeHTML(cfg.posterUrl)}" alt="Poster" class="w-full h-48 object-cover rounded-2xl border border-white/15" />`
-        : `<div class="h-44 rounded-2xl border border-dashed border-violet-300/35 bg-slate-950/50 flex flex-col items-center justify-center text-center px-4"><p class="text-sm font-bold text-violet-200">${escapeHTML(cfg.posterTitle)}</p><p class="text-xs text-slate-300/80 mt-1">${escapeHTML(cfg.posterDesc)}</p></div>`;
-      return `<div class="space-y-4"><div class="glass-card rounded-3xl p-4 flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0">${renderAppEmblemSVG('md')}<div class="min-w-0"><p class="text-sm font-extrabold text-white truncate">${escapeHTML(cfg.siteName)}</p><p class="text-xs text-slate-400 truncate">Halo, ${escapeHTML(user.username)}</p></div></div><button type="button" onclick="logout()" class="px-3 py-2 rounded-xl bg-white/10 text-xs font-bold text-slate-200">Keluar</button></div><div class="glass-card rounded-3xl p-5 flex items-center justify-between"><div><p class="text-xs text-slate-400">Saldo Aktif</p><p class="text-2xl font-extrabold font-mono text-neonCyan mt-0.5">${formatRp(user.balance)}</p></div><button type="button" onclick="setTab('deposit')" class="px-4 py-2.5 rounded-2xl btn-neon text-xs">${escapeHTML(cfg.field1Label)}</button></div><div class="poster-frame rounded-3xl p-4 space-y-2.5"><div class="flex items-center justify-between"><span class="text-xs font-bold text-violet-200">${escapeHTML(cfg.posterTitle)}</span><span class="text-[11px] font-mono text-emerald-300">Imbalan ${formatRp(cfg.reward)}</span></div>${posterBox}</div></div>`;
+        ? `<img src="${escapeHTML(cfg.posterUrl)}" alt="Poster" class="w-full h-52 object-cover rounded-2xl border border-white/20"/>`
+        : `<div class="h-48 rounded-2xl border border-dashed border-violet-300/35 bg-gradient-to-br from-fuchsia-950/50 via-slate-950/70 to-cyan-950/50 flex flex-col items-center justify-center text-center px-4"><p class="text-base font-extrabold text-violet-100">${escapeHTML(cfg.posterTitle)}</p><p class="text-xs text-slate-300/85 mt-1">${escapeHTML(cfg.posterDesc)}</p></div>`;
+      return `<div class="view-enter space-y-4"><div class="glass-card rounded-3xl p-4 flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0">${renderAppEmblemSVG('md')}<div class="min-w-0"><p class="text-sm font-extrabold text-white truncate">${escapeHTML(cfg.siteName)}</p><p class="text-xs text-emerald-300 truncate">● Aktif • Halo, ${escapeHTML(user.username)}</p></div></div><button type="button" onclick="logout()" class="px-3 py-2 rounded-xl bg-white/10 border border-white/10 text-xs font-bold text-slate-200">Keluar</button></div><div class="glass-card shimmer-wrap rounded-3xl p-5 flex items-center justify-between"><div><p class="text-xs text-slate-400">Saldo Aktif</p><p class="text-2xl font-extrabold font-mono text-neonCyan mt-0.5">${formatRp(user.balance)}</p></div><button type="button" onclick="setTab('deposit')" class="px-4 py-2.5 rounded-2xl btn-neon text-xs">${escapeHTML(cfg.field1Label)}</button></div><div class="poster-frame poster-alive rounded-3xl p-4 space-y-2.5"><div class="flex items-center justify-between"><span class="text-xs font-bold text-violet-200">${escapeHTML(cfg.posterTitle)}</span><span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-[11px] font-mono text-emerald-300">Imbalan ${formatRp(cfg.reward)}</span></div>${posterBox}</div></div>`;
     }
-
     function renderDeposit(user) {
-      const cfg = db.settings;
-      const inputAttr = cfg.inputType === 'tel' ? 'tel' : 'text';
-      return `<div class="glass-card rounded-3xl p-5 space-y-4"><div><h2 class="text-lg font-extrabold text-white">${escapeHTML(cfg.field1Label)}</h2><p class="text-xs text-slate-400">Imbalan per setoran disetujui: <span class="text-emerald-400 font-bold">${formatRp(cfg.reward)}</span></p></div><form onsubmit="handleDeposit(event)" class="space-y-3.5"><div><label class="block text-xs font-semibold text-slate-300 mb-1.5">${escapeHTML(cfg.field1Label)}</label><input id="depField1" type="${inputAttr}" required placeholder="${escapeHTML(cfg.field1Placeholder)}" class="w-full px-3.5 py-3 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-neonCyan" /></div><div><label class="block text-xs font-semibold text-slate-300 mb-1.5">${escapeHTML(cfg.field2Label)}</label><input id="depField2" type="text" required placeholder="${escapeHTML(cfg.field2Placeholder)}" class="w-full px-3.5 py-3 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-neonCyan" /></div><button type="submit" class="w-full py-3.5 rounded-2xl btn-neon text-sm">Kirim Setoran</button></form></div>`;
+      const cfg = db.settings, t = cfg.inputType === 'tel' ? 'tel' : 'text';
+      return `<div class="view-enter glass-card rounded-3xl p-5 space-y-4"><div><h2 class="text-lg font-extrabold text-white">${escapeHTML(cfg.field1Label)}</h2><p class="text-xs text-slate-400">Imbalan per setoran disetujui: <span class="text-emerald-400 font-bold">${formatRp(cfg.reward)}</span></p></div><form onsubmit="handleDeposit(event)" class="space-y-3.5"><div><label class="block text-xs font-semibold text-slate-300 mb-1.5">${escapeHTML(cfg.field1Label)}</label><input id="depField1" type="${t}" required placeholder="${escapeHTML(cfg.field1Placeholder)}" class="w-full px-3.5 py-3 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-neonCyan"/></div><div><label class="block text-xs font-semibold text-slate-300 mb-1.5">${escapeHTML(cfg.field2Label)}</label><input id="depField2" type="text" required placeholder="${escapeHTML(cfg.field2Placeholder)}" class="w-full px-3.5 py-3 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-neonCyan"/></div><button type="submit" class="w-full py-3.5 rounded-2xl btn-neon text-sm">Kirim Setoran</button></form></div>`;
     }
-
     function renderWithdraw(user) {
-      const badges = EWALLETS.map((w) => `<label class="cursor-pointer"><input type="radio" name="ewallet" value="${w.id}" ${w.id === 'DANA' ? 'checked' : ''} class="sr-only peer" /><div class="peer-checked:ring-2 peer-checked:ring-neonCyan rounded-2xl p-2 bg-slate-950/80 border border-white/10 flex flex-col items-center gap-1.5"><div class="w-11 h-11 rounded-full flex items-center justify-center text-[10px] font-extrabold text-white shadow-md" style="background:${w.bg}">${w.text}</div><span class="text-[10px] font-semibold text-slate-300">${w.id}</span></div></label>`).join('');
-      return `<div class="glass-card rounded-3xl p-5 space-y-4"><div class="flex items-center justify-between"><div><h2 class="text-lg font-extrabold text-white">Tarik Saldo</h2><p class="text-xs text-slate-400">Minimal penarikan ${formatRp(MIN_WITHDRAW)}</p></div><span class="text-sm font-mono font-bold text-neonCyan">${formatRp(user.balance)}</span></div><form onsubmit="handleWithdraw(event)" class="space-y-3.5"><div class="grid grid-cols-5 gap-2">${badges}</div><div><label class="block text-xs font-semibold text-slate-300 mb-1.5">Nomor E-Wallet</label><input id="wdTarget" type="tel" required placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-3 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white" /></div><div><label class="block text-xs font-semibold text-slate-300 mb-1.5">Nominal (Rp)</label><input id="wdAmount" type="number" min="${MIN_WITHDRAW}" step="1000" required value="${MIN_WITHDRAW}" class="w-full px-3.5 py-3 rounded-xl bg-slate-950/90 border border-white/15 text-sm font-mono text-white" /></div><button type="submit" class="w-full py-3.5 rounded-2xl btn-neon text-sm">Ajukan Penarikan</button></form></div>`;
+      const badges = EWALLETS.map((w) => `<label class="cursor-pointer"><input type="radio" name="ewallet" value="${w.id}" ${w.id === 'DANA' ? 'checked' : ''} class="sr-only peer"/><div class="peer-checked:ring-2 peer-checked:ring-neonCyan peer-checked:bg-cyan-500/10 rounded-2xl p-2 bg-slate-950/80 border border-white/10 flex flex-col items-center gap-1.5 transition">${renderWalletIcon(w)}<span class="text-[10px] font-semibold text-slate-300">${w.id}</span></div></label>`).join('');
+      return `<div class="view-enter glass-card rounded-3xl p-5 space-y-4"><div class="flex items-center justify-between"><div><h2 class="text-lg font-extrabold text-white">Tarik Saldo</h2><p class="text-xs text-slate-400">Minimal penarikan ${formatRp(MIN_WITHDRAW)}</p></div><span class="text-sm font-mono font-bold text-neonCyan">${formatRp(user.balance)}</span></div><form onsubmit="handleWithdraw(event)" class="space-y-3.5"><div class="grid grid-cols-5 gap-2">${badges}</div><div><label class="block text-xs font-semibold text-slate-300 mb-1.5">Nomor E-Wallet</label><input id="wdTarget" type="tel" required placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-3 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white"/></div><div><label class="block text-xs font-semibold text-slate-300 mb-1.5">Nominal (Rp)</label><input id="wdAmount" type="number" min="${MIN_WITHDRAW}" step="1000" required value="${MIN_WITHDRAW}" class="w-full px-3.5 py-3 rounded-xl bg-slate-950/90 border border-white/15 text-sm font-mono text-white"/></div><button type="submit" class="w-full py-3.5 rounded-2xl btn-neon text-sm">Ajukan Penarikan</button></form></div>`;
     }
-
     function renderHistory(user) {
       const myDep = db.deposits.filter((d) => user.role === 'admin' || d.user === user.username);
       const myWd = db.withdrawals.filter((w) => user.role === 'admin' || w.user === user.username);
-      return `<div class="space-y-4"><div class="glass-card rounded-3xl p-4 space-y-2.5"><h2 class="text-sm font-extrabold text-white">Riwayat Setoran</h2>${myDep.length ? myDep.map((d) => `<div class="p-3 rounded-2xl bg-slate-950/70 border border-white/10 text-xs flex justify-between gap-2"><div><p class="font-bold text-white">${escapeHTML(d.code)}</p><p class="text-slate-400">${escapeHTML(d.note)} •${formatRp(d.reward)}</p></div><span class="font-bold uppercase ${d.status === 'approved' ? 'text-emerald-400' : d.status === 'rejected' ? 'text-rose-400' : 'text-amber-300'}">${d.status}</span></div>`).join('') : '<p class="text-xs text-slate-400">Belum ada setoran.</p>'}</div><div class="glass-card rounded-3xl p-4 space-y-2.5"><h2 class="text-sm font-extrabold text-white">Riwayat Penarikan</h2>${myWd.length ? myWd.map((w) => `<div class="p-3 rounded-2xl bg-slate-950/70 border border-white/10 text-xs flex justify-between gap-2"><div><p class="font-bold text-white">${escapeHTML(w.method)} -${escapeHTML(w.target)}</p><p class="text-slate-400">${formatRp(w.amount)}</p></div><span class="font-bold uppercase ${w.status === 'approved' ? 'text-emerald-400' : d.status === 'rejected' ? 'text-rose-400' : 'text-amber-300'}">${w.status}</span></div>`).join('') : '<p class="text-xs text-slate-400">Belum ada penarikan.</p>'}</div></div>`;
+      const sc = (s) => s === 'approved' ? 'text-emerald-400' : s === 'rejected' ? 'text-rose-400' : 'text-amber-300';
+      return `<div class="view-enter space-y-4"><div class="glass-card rounded-3xl p-4 space-y-2.5"><h2 class="text-sm font-extrabold text-white">Riwayat Setoran</h2>${myDep.length ? myDep.map((d) => `<div class="p-3 rounded-2xl bg-slate-950/70 border border-white/10 text-xs flex justify-between gap-2"><div><p class="font-bold text-white">${escapeHTML(d.code)}</p><p class="text-slate-400">${escapeHTML(d.note)} • ${formatRp(d.reward)}</p></div><span class="font-bold uppercase ${sc(d.status)}">${d.status}</span></div>`).join('') : '<p class="text-xs text-slate-400">Belum ada setoran.</p>'}</div><div class="glass-card rounded-3xl p-4 space-y-2.5"><h2 class="text-sm font-extrabold text-white">Riwayat Penarikan</h2>${myWd.length ? myWd.map((w) => `<div class="p-3 rounded-2xl bg-slate-950/70 border border-white/10 text-xs flex justify-between gap-2"><div><p class="font-bold text-white">${escapeHTML(w.method)} - ${escapeHTML(w.target)}</p><p class="text-slate-400">${formatRp(w.amount)}</p></div><span class="font-bold uppercase ${sc(w.status)}">${w.status}</span></div>`).join('') : '<p class="text-xs text-slate-400">Belum ada penarikan.</p>'}</div></div>`;
     }
-
     function renderProfile(user) {
-      return `<div class="glass-card rounded-3xl p-5 space-y-4"><div class="flex items-center gap-3.5">${user.role === 'admin' ? renderAdminPortraitSVG(80) : renderAppEmblemSVG('lg')}<div><h2 class="text-lg font-extrabold text-white">${escapeHTML(user.username)}</h2><p class="text-xs text-slate-400">Peran: ${user.role === 'admin' ? 'Admin Utama' : 'Member'}</p><p class="text-sm font-mono font-bold text-neonCyan mt-1">${formatRp(user.balance)}</p></div></div><button type="button" onclick="logout()" class="w-full py-3 rounded-2xl bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs font-bold">Keluar dari Akun</button></div>`;
+      const dC = db.deposits.filter((d) => d.user === user.username).length, wC = db.withdrawals.filter((w) => w.user === user.username).length;
+      return `<div class="view-enter space-y-4"><div class="glass-card shimmer-wrap rounded-3xl p-5 bg-gradient-to-br from-violet-950/60 via-slate-900/90 to-cyan-950/50"><div class="flex items-center gap-4">${user.role === 'admin' ? renderAdminPortraitSVG(80) : renderAppEmblemSVG('lg')}<div><span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-cyan-400/15 text-cyan-200 border border-cyan-300/30">${user.role === 'admin' ? 'Admin Utama' : 'Member'}</span><h2 class="text-xl font-extrabold text-white mt-1">${escapeHTML(user.username)}</h2><p class="text-sm font-mono font-bold text-neonCyan">${formatRp(user.balance)}</p></div></div></div><div class="grid grid-cols-2 gap-3"><div class="glass-card rounded-2xl p-4"><p class="text-[11px] text-slate-400">Total Setoran</p><p class="text-xl font-extrabold font-mono text-white mt-0.5">${dC}</p></div><div class="glass-card rounded-2xl p-4"><p class="text-[11px] text-slate-400">Total Penarikan</p><p class="text-xl font-extrabold font-mono text-white mt-0.5">${wC}</p></div></div><button type="button" onclick="logout()" class="w-full py-3.5 rounded-2xl bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs font-bold">Keluar dari Akun</button></div>`;
     }
     function renderAdmin() {
-      const cfg = db.settings;
-      const pendingDep = db.deposits.filter((d) => d.status === 'pending').length;
-      const pendingWd = db.withdrawals.filter((w) => w.status === 'pending').length;
+      const cfg = db.settings, pDep = db.deposits.filter((d) => d.status === 'pending').length, pWd = db.withdrawals.filter((w) => w.status === 'pending').length;
+      const sc = (s) => s === 'approved' ? 'text-emerald-400' : s === 'rejected' ? 'text-rose-400' : 'text-amber-300';
       let body = '';
       if (db.adminTab === 'deposits') {
-        body = db.deposits.length ? db.deposits.map((d) => `<div class="p-3.5 rounded-2xl bg-slate-950/80 border border-white/10 space-y-2 text-xs"><div class="flex justify-between"><span class="font-bold text-white">${escapeHTML(d.user)} • ${escapeHTML(d.code)}</span><span class="uppercase font-bold ${d.status === 'approved' ? 'text-emerald-400' : d.status === 'rejected' ? 'text-rose-400' : 'text-amber-300'}">${d.status}</span></div><p class="text-slate-400">${escapeHTML(d.note)} • ${formatRp(d.reward)}</p>${d.status === 'pending' ? `<div class="flex gap-2"><button type="button" onclick="decideDeposit('${d.id}','approved')" class="flex-1 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold">Setujui</button><button type="button" onclick="decideDeposit('${d.id}','rejected')" class="flex-1 py-2 rounded-xl bg-rose-500/25 text-rose-200 font-bold">Tolak</button></div>` : ''}</div>`).join('') : '<p class="text-xs text-slate-400">Belum ada setoran masuk.</p>';
+        body = db.deposits.length ? db.deposits.map((d) => `<div class="p-3.5 rounded-2xl bg-slate-950/80 border border-white/10 space-y-2 text-xs"><div class="flex justify-between"><span class="font-bold text-white">${escapeHTML(d.user)} • ${escapeHTML(d.code)}</span><span class="uppercase font-bold ${sc(d.status)}">${d.status}</span></div><p class="text-slate-400">${escapeHTML(d.note)} • ${formatRp(d.reward)}</p>${d.status === 'pending' ? `<div class="flex gap-2"><button type="button" onclick="decideDeposit('${d.id}','approved')" class="flex-1 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold">Setujui</button><button type="button" onclick="decideDeposit('${d.id}','rejected')" class="flex-1 py-2 rounded-xl bg-rose-500/25 text-rose-200 font-bold">Tolak</button></div>` : ''}</div>`).join('') : '<p class="text-xs text-slate-400">Belum ada setoran masuk.</p>';
       } else if (db.adminTab === 'withdrawals') {
-        body = db.withdrawals.length ? db.withdrawals.map((w) => `<div class="p-3.5 rounded-2xl bg-slate-950/80 border border-white/10 space-y-2 text-xs"><div class="flex justify-between"><span class="font-bold text-white">${escapeHTML(w.user)} • ${escapeHTML(w.method)}</span><span class="uppercase font-bold ${w.status === 'approved' ? 'text-emerald-400' : w.status === 'rejected' ? 'text-rose-400' : 'text-amber-300'}">${w.status}</span></div><p class="text-slate-400">${escapeHTML(w.target)} • ${formatRp(w.amount)}</p>${w.status === 'pending' ? `<div class="flex gap-2"><button type="button" onclick="decideWithdraw('${w.id}','approved')" class="flex-1 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold">Setujui</button><button type="button" onclick="decideWithdraw('${w.id}','rejected')" class="flex-1 py-2 rounded-xl bg-rose-500/25 text-rose-200 font-bold">Tolak</button></div>` : ''}</div>`).join('') : '<p class="text-xs text-slate-400">Belum ada penarikan.</p>';
+        body = db.withdrawals.length ? db.withdrawals.map((w) => `<div class="p-3.5 rounded-2xl bg-slate-950/80 border border-white/10 space-y-2 text-xs"><div class="flex justify-between"><span class="font-bold text-white">${escapeHTML(w.user)} • ${escapeHTML(w.method)}</span><span class="uppercase font-bold ${sc(w.status)}">${w.status}</span></div><p class="text-slate-400">${escapeHTML(w.target)} • ${formatRp(w.amount)}</p>${w.status === 'pending' ? `<div class="flex gap-2"><button type="button" onclick="decideWithdraw('${w.id}','approved')" class="flex-1 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold">Setujui</button><button type="button" onclick="decideWithdraw('${w.id}','rejected')" class="flex-1 py-2 rounded-xl bg-rose-500/25 text-rose-200 font-bold">Tolak</button></div>` : ''}</div>`).join('') : '<p class="text-xs text-slate-400">Belum ada penarikan.</p>';
       } else {
-        body = `<form onsubmit="saveAdminSettings(event)" class="space-y-3 text-xs"><div class="grid grid-cols-2 gap-2.5"><div><label class="text-slate-300 block mb-1">Nama Web</label><input id="cfgSiteName" value="${escapeHTML(cfg.siteName)}" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white" /></div><div><label class="text-slate-300 block mb-1">Imbalan (Rp)</label><input id="cfgReward" type="number" value="${escapeHTML(cfg.reward)}" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white font-mono" /></div></div><div class="grid grid-cols-2 gap-2.5"><div><label class="text-slate-300 block mb-1">Label Kolom 1</label><input id="cfgField1Label" value="${escapeHTML(cfg.field1Label)}" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white" /></div><div><label class="text-slate-300 block mb-1">Contoh Kolom 1</label><input id="cfgField1Ph" value="${escapeHTML(cfg.field1Placeholder)}" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white" /></div></div><div class="grid grid-cols-2 gap-2.5"><div><label class="text-slate-300 block mb-1">Label Kolom 2</label><input id="cfgField2Label" value="${escapeHTML(cfg.field2Label)}" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white" /></div><div><label class="text-slate-300 block mb-1">Contoh Kolom 2</label><input id="cfgField2Ph" value="${escapeHTML(cfg.field2Placeholder)}" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white" /></div></div><div><label class="text-slate-300 block mb-1">Logo Web (URL atau Unggah)</label><div class="flex gap-2"><input id="cfgLogoUrl" value="${escapeHTML(cfg.logoUrl)}" placeholder="https://..." class="flex-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white" /><label class="px-3 py-2.5 rounded-xl bg-white/10 font-bold cursor-pointer">Unggah<input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event,'cfgLogoUrl')" /></label></div></div><div><label class="text-slate-300 block mb-1">Poster Beranda (URL atau Unggah)</label><div class="flex gap-2"><input id="cfgPosterUrl" value="${escapeHTML(cfg.posterUrl)}" placeholder="https://..." class="flex-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white" /><label class="px-3 py-2.5 rounded-xl bg-white/10 font-bold cursor-pointer">Unggah<input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event,'cfgPosterUrl')" /></label></div></div><div><label class="text-slate-300 block mb-1">Foto Profil Admin Canus (URL atau Unggah)</label><div class="flex gap-2"><input id="cfgAdminAvatarUrl" value="${escapeHTML(cfg.adminAvatarUrl)}" placeholder="Kosongkan untuk jas monokrom" class="flex-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white" /><label class="px-3 py-2.5 rounded-xl bg-white/10 font-bold cursor-pointer">Unggah<input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event,'cfgAdminAvatarUrl')" /></label></div></div><button type="submit" class="w-full py-3.5 rounded-2xl btn-neon text-sm">Simpan Pengaturan</button></form>`;
+        const wInputs = EWALLETS.map((w) => `<div><label class="text-slate-300 block mb-1">Logo ${w.id}</label><div class="flex gap-2"><input id="cfgWallet_${w.id}" value="${escapeHTML(cfg.walletLogos?.[w.id] || '')}" placeholder="https://..." class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-white/15 text-white"/><label class="px-3 py-2 rounded-xl bg-white/10 font-bold cursor-pointer">Unggah<input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event,'cfgWallet_${w.id}')"/></label></div></div>`).join('');
+        body = `<form onsubmit="saveAdminSettings(event)" class="space-y-3 text-xs"><div class="grid grid-cols-2 gap-2.5"><div><label class="text-slate-300 block mb-1">Nama Web</label><input id="cfgSiteName" value="${escapeHTML(cfg.siteName)}" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white"/></div><div><label class="text-slate-300 block mb-1">Imbalan (Rp)</label><input id="cfgReward" type="number" value="${escapeHTML(cfg.reward)}" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white font-mono"/></div></div><div class="grid grid-cols-2 gap-2.5"><div><label class="text-slate-300 block mb-1">Label Kolom 1</label><input id="cfgField1Label" value="${escapeHTML(cfg.field1Label)}" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white"/></div><div><label class="text-slate-300 block mb-1">Contoh Kolom 1</label><input id="cfgField1Ph" value="${escapeHTML(cfg.field1Placeholder)}" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white"/></div></div><div class="grid grid-cols-2 gap-2.5"><div><label class="text-slate-300 block mb-1">Label Kolom 2</label><input id="cfgField2Label" value="${escapeHTML(cfg.field2Label)}" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white"/></div><div><label class="text-slate-300 block mb-1">Contoh Kolom 2</label><input id="cfgField2Ph" value="${escapeHTML(cfg.field2Placeholder)}" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white"/></div></div><div><label class="text-slate-300 block mb-1">Logo Web</label><div class="flex gap-2"><input id="cfgLogoUrl" value="${escapeHTML(cfg.logoUrl)}" placeholder="https://..." class="flex-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white"/><label class="px-3 py-2.5 rounded-xl bg-white/10 font-bold cursor-pointer">Unggah<input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event,'cfgLogoUrl')"/></label></div></div><div><label class="text-slate-300 block mb-1">Poster Beranda</label><div class="flex gap-2"><input id="cfgPosterUrl" value="${escapeHTML(cfg.posterUrl)}" placeholder="https://..." class="flex-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white"/><label class="px-3 py-2.5 rounded-xl bg-white/10 font-bold cursor-pointer">Unggah<input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event,'cfgPosterUrl')"/></label></div></div><div><label class="text-slate-300 block mb-1">Foto Profil Admin Canus</label><div class="flex gap-2"><input id="cfgAdminAvatarUrl" value="${escapeHTML(cfg.adminAvatarUrl)}" placeholder="Kosongkan untuk jas monokrom" class="flex-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white"/><label class="px-3 py-2.5 rounded-xl bg-white/10 font-bold cursor-pointer">Unggah<input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event,'cfgAdminAvatarUrl')"/></label></div></div><div class="p-3 rounded-2xl bg-slate-950/70 border border-white/10 space-y-2.5"><p class="font-bold text-cyan-200">Logo E-Wallet Penarikan</p>${wInputs}</div><button type="submit" class="w-full py-3.5 rounded-2xl btn-neon text-sm">Simpan Pengaturan</button></form>`;
       }
-      return `<div class="glass-card rounded-3xl p-4 space-y-4"><div class="flex items-center gap-3">${renderAdminPortraitSVG(56)}<div><p class="text-[11px] font-bold uppercase text-neonCyan">Panel Admin</p><h2 class="text-lg font-extrabold text-white">Canus</h2></div></div><div class="grid grid-cols-3 gap-1.5 bg-slate-950/80 p-1 rounded-2xl border border-white/10 text-xs font-bold"><button type="button" onclick="setAdminTab('deposits')" class="py-2 rounded-xl ${db.adminTab === 'deposits' ? 'bg-emerald-500 text-slate-950' : 'text-slate-300'}">Setor (${pendingDep})</button><button type="button" onclick="setAdminTab('withdrawals')" class="py-2 rounded-xl ${db.adminTab === 'withdrawals' ? 'bg-emerald-500 text-slate-950' : 'text-slate-300'}">Tarik (${pendingWd})</button><button type="button" onclick="setAdminTab('web')" class="py-2 rounded-xl ${db.adminTab === 'web' ? 'bg-emerald-500 text-slate-950' : 'text-slate-300'}">Web & Poster</button></div>${body}</div>`;
+      return `<div class="view-enter glass-card rounded-3xl p-4 space-y-4"><div class="flex items-center gap-3">${renderAdminPortraitSVG(56)}<div><p class="text-[11px] font-bold uppercase text-neonCyan">Panel Admin</p><h2 class="text-lg font-extrabold text-white">Canus</h2></div></div><div class="grid grid-cols-3 gap-1.5 bg-slate-950/80 p-1 rounded-2xl border border-white/10 text-xs font-bold"><button type="button" onclick="setAdminTab('deposits')" class="py-2 rounded-xl ${db.adminTab === 'deposits' ? 'bg-emerald-500 text-slate-950' : 'text-slate-300'}">Setor (${pDep})</button><button type="button" onclick="setAdminTab('withdrawals')" class="py-2 rounded-xl ${db.adminTab === 'withdrawals' ? 'bg-emerald-500 text-slate-950' : 'text-slate-300'}">Tarik (${pWd})</button><button type="button" onclick="setAdminTab('web')" class="py-2 rounded-xl ${db.adminTab === 'web' ? 'bg-emerald-500 text-slate-950' : 'text-slate-300'}">Web & Poster</button></div>${body}</div>`;
     }
-
     function renderDock(user) {
-      const items = [
-        { id: 'home', label: 'Beranda' },
-        { id: 'deposit', label: db.settings.field1Label },
-        { id: 'withdraw', label: 'Tarik' },
-        { id: 'history', label: 'Riwayat' },
-        { id: 'profile', label: 'Profil' },
-      ];
+      const items = [{ id: 'home', label: 'Beranda' }, { id: 'deposit', label: db.settings.field1Label }, { id: 'withdraw', label: 'Tarik' }, { id: 'history', label: 'Riwayat' }, { id: 'profile', label: 'Profil' }];
       if (user.role === 'admin') items.push({ id: 'admin', label: 'Admin' });
-      return `<nav class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-md dock-glass rounded-3xl px-2 py-2 flex items-center justify-around gap-1">${items.map((it) => `<button type="button" onclick="setTab('${it.id}')" class="flex-1 py-2 px-1 rounded-2xl text-[11px] font-bold truncate ${db.activeTab === it.id ? 'bg-white/15 text-neonCyan' : 'text-slate-400'}">${escapeHTML(it.label)}</button>`).join('')}</nav>`;
+      return `<nav class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-md dock-glass rounded-3xl px-2 py-1.5 flex items-center justify-around gap-1">${items.map((it) => `<button type="button" onclick="setTab('${it.id}')" class="flex-1 py-1.5 px-1 rounded-2xl text-[10px] font-bold truncate transition ${db.activeTab === it.id ? 'bg-gradient-to-b from-cyan-400/25 to-violet-500/25 text-neonCyan ring-1 ring-cyan-300/40' : 'text-slate-400'}">${navIconSVG(it.id)}<span>${escapeHTML(it.label)}</span></button>`).join('')}</nav>`;
     }
-
     function render() {
-      const root = document.getElementById('app');
-      const user = currentUser();
+      const root = document.getElementById('app'), user = currentUser();
       document.title = `${db.settings.siteName} - Pratinjau`;
       if (!user) { root.innerHTML = renderAuth(); return; }
-      let view = '';
-      if (db.activeTab === 'deposit') view = renderDeposit(user);
-      else if (db.activeTab === 'withdraw') view = renderWithdraw(user);
-      else if (db.activeTab === 'history') view = renderHistory(user);
-      else if (db.activeTab === 'profile') view = renderProfile(user);
-      else if (db.activeTab === 'admin' && user.role === 'admin') view = renderAdmin();
-      else view = renderHome(user);
-      root.innerHTML = view + renderDock(user);
+      const map = { deposit: renderDeposit, withdraw: renderWithdraw, history: renderHistory, profile: renderProfile, admin: (u) => (u.role === 'admin' ? renderAdmin() : renderHome(u)) };
+      root.innerHTML = (map[db.activeTab] || renderHome)(user) + renderDock(user);
     }
-
-    function setAuthTab(tab) { db.authTab = tab; render(); }
-    function setTab(tab) { db.activeTab = tab; render(); }
-    function setAdminTab(tab) { db.adminTab = tab; render(); }
-
+    const setAuthTab = (t) => { db.authTab = t; render(); }, setTab = (t) => { db.activeTab = t; render(); }, setAdminTab = (t) => { db.adminTab = t; render(); };
     function handleLogin(e) {
-      e.preventDefault();
-      const u = document.getElementById('authUsername').value.trim();
-      const p = document.getElementById('authPassword').value;
-      const found = db.users.find((x) => x.username.toLowerCase() === u.toLowerCase() && x.password === p);
-      if (!found) return showToast('Username atau password salah.', 'error');
-      db.sessionUser = found.username;
-      db.activeTab = found.role === 'admin' ? 'admin' : 'home';
-      saveDB(); render(); showToast(`Selamat datang, ${found.username}!`, 'success');
+      e.preventDefault(); const u = authUsername.value.trim(), p = authPassword.value;
+      const f = db.users.find((x) => x.username.toLowerCase() === u.toLowerCase() && x.password === p);
+      if (!f) return showToast('Username atau password salah.', 'error');
+      db.sessionUser = f.username; db.activeTab = f.role === 'admin' ? 'admin' : 'home'; saveDB(); render(); showToast(`Selamat datang, ${f.username}!`, 'success');
     }
-
     function handleRegister(e) {
-      e.preventDefault();
-      const u = document.getElementById('authUsername').value.trim();
-      const p = document.getElementById('authPassword').value;
+      e.preventDefault(); const u = authUsername.value.trim(), p = authPassword.value;
       if (u.length < 3 || p.length < 3) return showToast('Minimal 3 karakter.', 'error');
       if (db.users.some((x) => x.username.toLowerCase() === u.toLowerCase())) return showToast('Username sudah dipakai.', 'error');
-      db.users.push({ username: u, password: p, role: 'user', balance: 0 });
-      db.sessionUser = u; db.activeTab = 'home';
-      saveDB(); render(); showToast('Akun berhasil dibuat.', 'success');
+      db.users.push({ username: u, password: p, role: 'user', balance: 0 }); db.sessionUser = u; db.activeTab = 'home'; saveDB(); render(); showToast('Akun berhasil dibuat.', 'success');
     }
-
-    function logout() { db.sessionUser = null; saveDB(); render(); }
-
+    const logout = () => { db.sessionUser = null; saveDB(); render(); };
     function handleDeposit(e) {
-      e.preventDefault();
-      const user = currentUser();
-      const code = document.getElementById('depField1').value.trim();
-      const note = document.getElementById('depField2').value.trim();
-      db.deposits.unshift({ id: 'DEP-' + Date.now().toString().slice(-5), user: user.username, code, note, reward: Number(db.settings.reward || 0), status: 'pending', createdAt: 'Baru saja' });
+      e.preventDefault(); const u = currentUser();
+      db.deposits.unshift({ id: 'DEP-' + Date.now().toString().slice(-5), user: u.username, code: depField1.value.trim(), note: depField2.value.trim(), reward: Number(db.settings.reward || 0), status: 'pending', createdAt: 'Baru saja' });
       saveDB(); db.activeTab = 'history'; render(); showToast('Setoran terkirim, menunggu verifikasi Admin.', 'success');
     }
-
     function handleWithdraw(e) {
-      e.preventDefault();
-      const user = currentUser();
-      const method = document.querySelector('input[name="ewallet"]:checked')?.value || 'DANA';
-      const target = document.getElementById('wdTarget').value.trim();
-      const amount = Number(document.getElementById('wdAmount').value || 0);
+      e.preventDefault(); const u = currentUser(), method = document.querySelector('input[name="ewallet"]:checked')?.value || 'DANA', amount = Number(wdAmount.value || 0);
       if (amount < MIN_WITHDRAW) return showToast(`Minimal penarikan ${formatRp(MIN_WITHDRAW)}.`, 'error');
-      if (user.balance < amount) return showToast('Saldo tidak mencukupi.', 'error');
-      user.balance -= amount;
-      db.withdrawals.unshift({ id: 'WD-' + Date.now().toString().slice(-5), user: user.username, method, target, amount, status: 'pending' });
+      if (u.balance < amount) return showToast('Saldo tidak mencukupi.', 'error');
+      u.balance -= amount; db.withdrawals.unshift({ id: 'WD-' + Date.now().toString().slice(-5), user: u.username, method, target: wdTarget.value.trim(), amount, status: 'pending' });
       saveDB(); db.activeTab = 'history'; render(); showToast('Penarikan diajukan.', 'success');
     }
-
     function decideDeposit(id, status) {
-      const dep = db.deposits.find((d) => d.id === id);
-      if (!dep || dep.status !== 'pending') return;
-      dep.status = status;
-      if (status === 'approved') {
-        const u = db.users.find((x) => x.username === dep.user);
-        if (u) u.balance += Number(dep.reward || 0);
-      }
+      const d = db.deposits.find((x) => x.id === id); if (!d || d.status !== 'pending') return; d.status = status;
+      if (status === 'approved') { const u = db.users.find((x) => x.username === d.user); if (u) u.balance += Number(d.reward || 0); }
       saveDB(); render();
     }
-
     function decideWithdraw(id, status) {
-      const wd = db.withdrawals.find((w) => w.id === id);
-      if (!wd || wd.status !== 'pending') return;
-      wd.status = status;
-      if (status === 'rejected') {
-        const u = db.users.find((x) => x.username === wd.user);
-        if (u) u.balance += Number(wd.amount || 0);
-      }
+      const w = db.withdrawals.find((x) => x.id === id); if (!w || w.status !== 'pending') return; w.status = status;
+      if (status === 'rejected') { const u = db.users.find((x) => x.username === w.user); if (u) u.balance += Number(w.amount || 0); }
       saveDB(); render();
     }
-
     function handleImageUpload(e, targetId) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const inp = document.getElementById(targetId);
-        if (inp) inp.value = String(reader.result || '');
-        showToast('Gambar dimuat. Klik Simpan Pengaturan.', 'info');
-      };
-      reader.readAsDataURL(file);
+      const file = e.target.files?.[0]; if (!file) return; const r = new FileReader();
+      r.onload = () => { const inp = document.getElementById(targetId); if (inp) inp.value = String(r.result || ''); showToast('Gambar dimuat. Klik Simpan Pengaturan.', 'info'); };
+      r.readAsDataURL(file);
     }
-
     function saveAdminSettings(e) {
-      e.preventDefault();
-      db.settings.siteName = document.getElementById('cfgSiteName').value.trim() || 'VOUCHERHUB';
-      db.settings.reward = Math.max(0, Number(document.getElementById('cfgReward').value || 0));
-      db.settings.field1Label = document.getElementById('cfgField1Label').value.trim() || 'Setor Vocer';
-      db.settings.field1Placeholder = document.getElementById('cfgField1Ph').value.trim() || 'BSKN - SJAN';
-      db.settings.field2Label = document.getElementById('cfgField2Label').value.trim() || 'Nomor hp/catatan';
-      db.settings.field2Placeholder = document.getElementById('cfgField2Ph').value.trim() || 'Contoh : 08123456789';
-      db.settings.logoUrl = document.getElementById('cfgLogoUrl').value.trim();
-      db.settings.posterUrl = document.getElementById('cfgPosterUrl').value.trim();
-      db.settings.adminAvatarUrl = document.getElementById('cfgAdminAvatarUrl').value.trim();
+      e.preventDefault(); const s = db.settings;
+      s.siteName = cfgSiteName.value.trim() || 'VOUCHERHUB'; s.reward = Math.max(0, Number(cfgReward.value || 0));
+      s.field1Label = cfgField1Label.value.trim() || 'Setor Vocer'; s.field1Placeholder = cfgField1Ph.value.trim() || 'BSKN - SJAN';
+      s.field2Label = cfgField2Label.value.trim() || 'Nomor hp/catatan'; s.field2Placeholder = cfgField2Ph.value.trim() || 'Contoh : 08123456789';
+      s.logoUrl = cfgLogoUrl.value.trim(); s.posterUrl = cfgPosterUrl.value.trim(); s.adminAvatarUrl = cfgAdminAvatarUrl.value.trim();
+      EWALLETS.forEach((w) => { const inp = document.getElementById(`cfgWallet_${w.id}`); if (inp) s.walletLogos[w.id] = inp.value.trim(); });
       saveDB(); render(); showToast('Pengaturan tersimpan.', 'success');
     }
-
     render();
   </script>
 </body>
